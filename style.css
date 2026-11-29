@@ -1212,7 +1212,7 @@ body {
 @media (min-width: 769px) {
     /* Right column holds one steady height; the left card simply matches it */
     .form-container {
-        min-height: 640px;
+        min-height: 540px;
     }
 
     .contact-form {
@@ -1248,4 +1248,18 @@ body {
     .form-group input:not([type="checkbox"]),
     .form-select,
     .form-group textarea { font-size: 16px; }
+}
+
+
+/* ===== Left card: natural height, centered beside the right column ===== */
+@media (min-width: 769px) {
+    .contact-info-card {
+        align-self: center;
+    }
+}
+
+/* Shorter calendar squares so the right column isn't so tall */
+.cal-day {
+    aspect-ratio: auto;
+    height: 46px;
 }
