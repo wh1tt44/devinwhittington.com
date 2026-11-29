@@ -16,7 +16,7 @@
     --transition: all 0.3s ease;
 
     /* Form control sizing (keeps every field and N/A button even) */
-    --control-h: 40px;
+    --control-h: 44px;
     --na-w: 64px;
 }
 
@@ -736,13 +736,13 @@ body {
 .contact-form {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 1rem;
 }
 
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.2rem;
+    gap: 1rem;
 }
 
 .form-group {
@@ -1176,9 +1176,9 @@ body {
 
 /* ===== Even columns: form + thank-you card both match the Direct Contact card ===== */
 /* Direct Contact text: a little more breathing room */
-.info-intro { line-height: 1.8; }
+.info-intro { line-height: 1.6; }
 .info-item strong { margin-bottom: 0.3rem; }
-.info-item p, .info-item a { line-height: 1.6; }
+.info-item p, .info-item a { line-height: 1.45; }
 
 /* Thank-you card (after sending): fills the same height, text spaced out */
 #thank-you-card {
@@ -1206,11 +1206,31 @@ body {
 
 #thank-you-card p {
     font-size: 1rem;
-    line-height: 1.9;
+    line-height: 1.65;
     max-width: 420px;
     margin: 0 auto;
 }
 
 @media (max-width: 768px) {
     #thank-you-card { padding: 2.5rem 1.5rem; }
+}
+
+
+/* ===== Fixed height: calendar, form and thank-you all share one size ===== */
+@media (min-width: 769px) {
+    .contact-info-card,
+    .form-container {
+        min-height: 780px;
+    }
+
+    .contact-form {
+        flex: 1;
+        justify-content: space-between; /* spare room is spread evenly */
+    }
+
+    .calendar-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* calendar sits in the middle of the column */
+    }
 }
