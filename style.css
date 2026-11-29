@@ -339,11 +339,8 @@ body {
 .contact-info-card {
     background-color: #000000;
     border: 1px solid var(--border);
-    padding: 3.5rem 2.5rem;
+    padding: 2.5rem;
     border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* content sits in the middle of the card */
 }
 
 .contact-info-card h3 {
@@ -355,13 +352,13 @@ body {
 .info-intro {
     color: var(--text-muted);
     font-size: 0.95rem;
-    margin-bottom: 2.4rem;
+    margin-bottom: 2rem;
 }
 
 .info-items {
     display: flex;
     flex-direction: column;
-    gap: 1.9rem;
+    gap: 1.5rem;
 }
 
 .info-item {
@@ -1125,7 +1122,7 @@ body {
 
 
 @media (max-width: 768px) {
-    .contact-info-card { padding: 2rem 1.5rem; }
+    .contact-info-card { padding: 1.5rem; }
 }
 
 /* ===== Thank-you bell ===== */
@@ -1175,11 +1172,6 @@ body {
 
 
 /* ===== Even columns: form + thank-you card both match the Direct Contact card ===== */
-/* Direct Contact text: a little more breathing room */
-.info-intro { line-height: 1.6; }
-.info-item strong { margin-bottom: 0.3rem; }
-.info-item p, .info-item a { line-height: 1.45; }
-
 /* Thank-you card (after sending): fills the same height, text spaced out */
 #thank-you-card {
     flex: 1;
@@ -1218,9 +1210,9 @@ body {
 
 /* ===== Fixed height: calendar, form and thank-you all share one size ===== */
 @media (min-width: 769px) {
-    .contact-info-card,
+    /* Right column holds one steady height; the left card simply matches it */
     .form-container {
-        min-height: 780px;
+        min-height: 700px;
     }
 
     .contact-form {
