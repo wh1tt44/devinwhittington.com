@@ -66,7 +66,7 @@
             </div>
             <div class="about-text">
                 <h2>Nice to meet you<br>I am Devin Whittington</h2>
-                <p>I am a videographer and photographer who wants you to have a good experience and never force you away from anything. Do not take me seriously—but trust me, I take my work seriously. No, I haven't been holding a camera since I was bored as I was a kid, but I do know how to work professional equipment inside and out.</p>
+                <p>I am a videographer and photographer who wants you to have a good experience and never force you away from anything. Do not take me seriously—but trust me, I take my work seriously. No, I haven't been holding a camera since I was bored as a kid, but I do know how to work professional equipment inside and out.</p>
                 <p>My work isn't about stiff poses or awkward corporate fluff; it's about keeping things relaxed, real, and capturing the moment exactly as it happens. Zero pressure, high impact—you live the experience, and I'll make sure you get comfortable with being on camera.</p>
             </div>
         </div>
@@ -146,9 +146,7 @@
                     </div>
 
                     <!-- Step 2: Booking Form (Appears after clicking a date) -->
-                    <form id="devo-contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" style="display: none;">
-                        <input type="hidden" name="access_key" value="eff25463-9958-424f-9253-eb5499c2bd37">
-                        <input type="hidden" id="form-subject" name="subject" value="New Inquiry from Devo Visuals Website">
+                    <form id="devo-contact-form" class="contact-form" style="display: none;">
                         <input type="hidden" id="event-date" name="event_date" value="">
                         <input type="hidden" id="submitted-at" name="submitted_at" value="">
                         <input type="hidden" id="event-time" name="event_time" value="">
@@ -577,7 +575,6 @@
         const contactForm = document.getElementById('devo-contact-form');
         const eventDateInput = document.getElementById('event-date');
         const submittedAtInput = document.getElementById('submitted-at');
-        const formSubjectInput = document.getElementById('form-subject');
         const selectedDateBadge = document.getElementById('selected-date-badge');
         const selectedDateText = document.getElementById('selected-date-text');
         const waitlistWarning = document.getElementById('waitlist-warning');
@@ -708,13 +705,11 @@
                 selectedDateBadge.className = 'selected-badge pending';
                 waitlistWarning.style.display = 'block';
                 submitBtn.textContent = 'Join Waitlist';
-                formSubjectInput.value = `[WAITLIST] Request for ${formatted} — Devo Visuals`;
             } else {
                 selectedDateBadge.textContent = 'AVAILABLE';
                 selectedDateBadge.className = 'selected-badge available';
                 waitlistWarning.style.display = 'none';
                 submitBtn.textContent = 'Request Date';
-                formSubjectInput.value = `[PENDING] Booking Request for ${formatted} — Devo Visuals`;
             }
 
             calendarPicker.style.display = 'none';
@@ -752,7 +747,7 @@
 
         loadCalendarMonth(viewYear, viewMonth);
 
-        // Contact Form Submission (Google Calendar + Web3Forms)
+        // Contact Form Submission (Google Calendar + Direct Email via Apps Script)
         if (contactForm) {
             contactForm.addEventListener('submit', async function(e) {
                 e.preventDefault();
@@ -767,7 +762,6 @@
                 if (submittedAtInput) submittedAtInput.value = submittedAt;
 
                 const formData = new FormData(contactForm);
-                let finalType = selectedDateStatus === 'pending' ? 'waitlist' : 'pending';
 
                 const calendarMessage = [
                     `Submitted At: ${submittedAt}`,
@@ -779,60 +773,44 @@
                 ].join('\n');
 
                 try {
-                    if (CALENDAR_API_URL && !CALENDAR_API_URL.includes('PASTE_YOUR')) {
-                        const calRes = await fetch(CALENDAR_API_URL, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify({
-                                date: eventDateInput.value,
-                                start_time: startTimeSelect ? startTimeSelect.value : '',
-                                end_time: endTimeSelect ? endTimeSelect.value : '',
-                                location: formData.get('event_location') || '',
-                                first_name: formData.get('first_name'),
-                                last_name: formData.get('last_name'),
-                                email: formData.get('email'),
-                                phone: formData.get('phone'),
-                                project_type: formData.get('project_type'),
-                                message: calendarMessage
-                            })
-                        });
-                        const calResult = await calRes.json();
-                        if (calResult.status === 'error') {
-                            alert(calResult.message || 'That date is no longer available.');
-                            contactForm.style.display = 'none';
-                            calendarPicker.style.display = 'block';
-                            loadCalendarMonth(viewYear, viewMonth);
-                            submitBtn.disabled = false;
-                            return;
-                        }
-                        if (calResult.bookingType) {
-                            finalType = calResult.bookingType;
-                        }
-                    }
-
-                    const response = await fetch(contactForm.action, {
+                    const calRes = await fetch(CALENDAR_API_URL, {
                         method: 'POST',
-                        body: formData
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            date: eventDateInput.value,
+                            start_time: startTimeSelect ? startTimeSelect.value : '',
+                            end_time: endTimeSelect ? endTimeSelect.value : '',
+                            location: formData.get('event_location') || '',
+                            first_name: formData.get('first_name'),
+                            last_name: formData.get('last_name'),
+                            email: formData.get('email'),
+                            phone: formData.get('phone'),
+                            project_type: formData.get('project_type'),
+                            message: calendarMessage
+                        })
                     });
-                    const result = await response.json();
+                    const calResult = await calRes.json();
 
-                    if (result.success) {
-                        if (finalType === 'waitlist') {
-                            thankYouBadge.textContent = 'WAITLISTED';
-                            thankYouTitle.textContent = "You're on the Waitlist!";
-                            thankYouMessage.textContent = 'This date has a pending request ahead of you—our team will reach out right away if it opens up.';
-                        } else {
-                            thankYouBadge.textContent = 'PENDING';
-                            thankYouTitle.textContent = 'Thank You!';
-                            thankYouMessage.textContent = 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
-                        }
+                    if (calResult.status === 'error') {
+                        alert(calResult.message || 'That date is no longer available.');
                         contactForm.style.display = 'none';
-                        thankYouCard.style.display = 'flex';
-                    } else {
-                        alert('Something went wrong. Please try again!');
+                        calendarPicker.style.display = 'block';
+                        loadCalendarMonth(viewYear, viewMonth);
                         submitBtn.disabled = false;
-                        submitBtn.innerText = selectedDateStatus === 'pending' ? 'Join Waitlist' : 'Request Date';
+                        return;
                     }
+
+                    if (calResult.bookingType === 'waitlist') {
+                        thankYouBadge.textContent = 'WAITLISTED';
+                        thankYouTitle.textContent = "You're on the Waitlist!";
+                        thankYouMessage.textContent = 'This date has a pending request ahead of you—our team will reach out right away if it opens up.';
+                    } else {
+                        thankYouBadge.textContent = 'PENDING';
+                        thankYouTitle.textContent = 'Thank You!';
+                        thankYouMessage.textContent = 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
+                    }
+                    contactForm.style.display = 'none';
+                    thankYouCard.style.display = 'flex';
                 } catch (error) {
                     alert('Connection error. Please try again!');
                     submitBtn.disabled = false;
