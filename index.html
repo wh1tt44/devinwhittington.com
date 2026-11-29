@@ -27,7 +27,6 @@
             <nav class="nav-links" id="nav-menu">
                 <a href="#home" class="nav-item">Home</a>
                 <a href="#about" class="nav-item">About</a>
-                <a href="portfolio" class="nav-item">Portfolio</a>
                 <a href="#contact-form" class="btn-cta nav-item">Contact Us</a>
             </nav>
         </div>
@@ -58,48 +57,9 @@
         </div>
     </section>
 
-    <!-- Two-Path Section -->
-    <section id="services" class="path-section">
-        <div class="glitch-bars" id="glitch-bars" aria-hidden="true"></div>
-        <div class="container">
-            <div class="section-header">
-                <h2>What Are You Planning?</h2>
-                <p>Pick your path and I'll show you what fits.</p>
-            </div>
-            <div class="path-grid">
-                <article class="path-card">
-                    <span class="path-label">01</span>
-                    <h3>Weddings &amp; Events</h3>
-                    <p>Relaxed, real coverage of the moments you'll want to relive, from the first look to the last dance.</p>
-                    <ul class="path-list">
-                        <li>Wedding films &amp; photography</li>
-                        <li>Receptions, parties &amp; special events</li>
-                        <li>Zero pressure, high impact</li>
-                    </ul>
-                    <div class="path-actions">
-                        <a href="#contact-form" class="btn btn-primary" data-project="wedding">Book Now</a>
-                        <a href="portfolio#weddings" class="btn btn-secondary">See the Work</a>
-                    </div>
-                </article>
-                <article class="path-card">
-                    <span class="path-label">02</span>
-                    <h3>For Businesses</h3>
-                    <p>Raw, honest video and photo content that shows people what your business is really about.</p>
-                    <ul class="path-list">
-                        <li>Promo &amp; brand videos</li>
-                        <li>Business highlights &amp; product content</li>
-                        <li>Social-ready edits, fast delivery</li>
-                    </ul>
-                    <div class="path-actions">
-                        <a href="#contact-form" class="btn btn-primary" data-project="commercial">Book Now</a>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
     <!-- About Section -->
     <section id="about" class="about-section">
+        <div class="glitch-bars" id="glitch-bars" aria-hidden="true"></div>
         <div class="container about-grid">
             <div class="about-img-wrapper">
                 <img src="pic" alt="Devin Whittington" class="about-photo">
@@ -108,39 +68,6 @@
                 <h2>Nice to meet you<br>I am Devin Whittington</h2>
                 <p>I am a videographer and photographer who wants you to have a good experience and never force you away from anything. Do not take me seriously—but trust me, I take my work seriously. No, I haven't been holding a camera since I was bored as a kid, but I do know how to work professional equipment inside and out.</p>
                 <p>My work isn't about stiff poses or awkward corporate fluff; it's about keeping things relaxed, real, and capturing the moment exactly as it happens. Zero pressure, high impact—you live the experience, and I'll make sure you get comfortable with being on camera.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Gallery Section -->
-    <section id="portfolio" class="portfolio-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>The Best Moments, Captured</h2>
-                <p>A look into recent weddings, events, and cinematic productions.</p>
-            </div>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="2.jpg" alt="Wedding couple portrait">
-                    <div class="gallery-overlay">
-                        <h3>Timeless Weddings</h3>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="3.jpg" alt="Wedding celebration">
-                    <div class="gallery-overlay">
-                        <h3>Event Details</h3>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="5.jpg" alt="Bride and groom moments">
-                    <div class="gallery-overlay">
-                        <h3>Cinematic Stories</h3>
-                    </div>
-                </div>
-            </div>
-            <div class="portfolio-cta">
-                <a href="portfolio" class="btn btn-secondary">View Full Portfolio</a>
             </div>
         </div>
     </section>
@@ -219,15 +146,10 @@
                     </div>
 
                     <!-- Step 2: Booking Form (Appears after clicking a date) -->
-                    <form id="devo-contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" style="display: none;">
-                        <input type="hidden" name="access_key" value="eff25463-9958-424f-9253-eb5499c2bd37">
-                        <input type="hidden" id="form-subject" name="subject" value="New Inquiry from Devo Visuals Website">
+                    <form id="devo-contact-form" class="contact-form" style="display: none;">
                         <input type="hidden" id="event-date" name="event_date" value="">
                         <input type="hidden" id="submitted-at" name="submitted_at" value="">
                         <input type="hidden" id="event-time" name="event_time" value="">
-                        <!-- Spam traps: people never see or fill these in, bots often do -->
-                        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0;">
-                        <input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0;">
 
                         <div class="selected-date-bar">
                             <div>
@@ -344,7 +266,6 @@
                     <form id="newsletter-form" class="newsletter-form" action="https://api.web3forms.com/submit" method="POST">
                         <input type="hidden" name="access_key" value="eff25463-9958-424f-9253-eb5499c2bd37">
                         <input type="hidden" name="subject" value="New VIP List Signup — The Insider Dispatch">
-                        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0;">
 
                         <div class="interest-tags">
                             <label class="tag-chip">
@@ -384,7 +305,6 @@
                     <ul>
                         <li><a href="#home">Home</a></li>
                         <li><a href="#about">About</a></li>
-                        <li><a href="portfolio">Gallery</a></li>
                         <li><a href="#contact-form">Contact Us</a></li>
                     </ul>
                 </div>
@@ -451,14 +371,6 @@
                     });
                 });
             }
-        });
-
-        // Book Now buttons on the two path cards: pre-select the project type in the form
-        document.querySelectorAll('[data-project]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const select = document.getElementById('project-type');
-                if (select) select.value = btn.dataset.project;
-            });
         });
 
         // Arriving from another page: center target hash if present, otherwise start at top
@@ -663,7 +575,6 @@
         const contactForm = document.getElementById('devo-contact-form');
         const eventDateInput = document.getElementById('event-date');
         const submittedAtInput = document.getElementById('submitted-at');
-        const formSubjectInput = document.getElementById('form-subject');
         const selectedDateBadge = document.getElementById('selected-date-badge');
         const selectedDateText = document.getElementById('selected-date-text');
         const waitlistWarning = document.getElementById('waitlist-warning');
@@ -794,13 +705,11 @@
                 selectedDateBadge.className = 'selected-badge pending';
                 waitlistWarning.style.display = 'block';
                 submitBtn.textContent = 'Join Waitlist';
-                if (formSubjectInput) formSubjectInput.value = `[WAITLIST] Request for ${formatted} — Devo Visuals`;
             } else {
                 selectedDateBadge.textContent = 'AVAILABLE';
                 selectedDateBadge.className = 'selected-badge available';
                 waitlistWarning.style.display = 'none';
                 submitBtn.textContent = 'Request Date';
-                if (formSubjectInput) formSubjectInput.value = `[PENDING] Booking Request for ${formatted} — Devo Visuals`;
             }
 
             calendarPicker.style.display = 'none';
@@ -838,31 +747,13 @@
 
         loadCalendarMonth(viewYear, viewMonth);
 
-        // Fetch with a time limit so a slow service can never leave the form stuck on "SENDING..."
-        async function fetchWithTimeout(url, options, ms) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), ms);
-            try {
-                return await fetch(url, { ...options, signal: controller.signal });
-            } finally {
-                clearTimeout(timer);
-            }
-        }
-
-        // Contact Form Submission (Google Calendar + Web3Forms)
+        // Contact Form Submission (Google Calendar + Direct Email via Apps Script)
         if (contactForm) {
             contactForm.addEventListener('submit', async function(e) {
                 e.preventDefault();
-
-                // Spam traps: people never fill these in, bots often do
-                const trapText = contactForm.querySelector('[name="company_website"]');
-                const trapBox = contactForm.querySelector('[name="botcheck"]');
-                if ((trapText && trapText.value.trim()) || (trapBox && trapBox.checked)) return;
-
                 syncEventTime();
                 submitBtn.disabled = true;
                 submitBtn.innerText = 'SENDING...';
-                const idleLabel = selectedDateStatus === 'pending' ? 'Join Waitlist' : 'Request Date';
 
                 const submittedAt = new Date().toLocaleString('en-US', {
                     dateStyle: 'medium',
@@ -871,8 +762,6 @@
                 if (submittedAtInput) submittedAtInput.value = submittedAt;
 
                 const formData = new FormData(contactForm);
-                formData.delete('company_website'); // spam trap field, keep it out of the email
-                let finalType = selectedDateStatus === 'pending' ? 'waitlist' : 'pending';
 
                 const calendarMessage = [
                     `Submitted At: ${submittedAt}`,
@@ -883,11 +772,8 @@
                     formData.get('message') || ''
                 ].join('\n');
 
-                // Step 1: save the request to Google Calendar.
-                // If the calendar can't be reached we keep going, so the inquiry is never lost.
-                let calendarSaved = false;
                 try {
-                    const calRes = await fetchWithTimeout(CALENDAR_API_URL, {
+                    const calRes = await fetch(CALENDAR_API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
@@ -900,68 +786,36 @@
                             email: formData.get('email'),
                             phone: formData.get('phone'),
                             project_type: formData.get('project_type'),
-                            message: calendarMessage,
-                            hp: ''
+                            message: calendarMessage
                         })
-                    }, 20000);
+                    });
                     const calResult = await calRes.json();
 
                     if (calResult.status === 'error') {
-                        alert(calResult.message || 'Something went wrong. Please try again.');
+                        alert(calResult.message || 'That date is no longer available.');
+                        contactForm.style.display = 'none';
+                        calendarPicker.style.display = 'block';
+                        loadCalendarMonth(viewYear, viewMonth);
                         submitBtn.disabled = false;
-                        submitBtn.innerText = idleLabel;
-                        if (calResult.code === 'date_taken') {
-                            contactForm.style.display = 'none';
-                            calendarPicker.style.display = 'block';
-                            loadCalendarMonth(viewYear, viewMonth);
-                        }
                         return;
                     }
 
-                    if (calResult.status === 'ok') {
-                        calendarSaved = true;
-                        if (calResult.bookingType) finalType = calResult.bookingType;
+                    if (calResult.bookingType === 'waitlist') {
+                        thankYouBadge.textContent = 'WAITLISTED';
+                        thankYouTitle.textContent = "You're on the Waitlist!";
+                        thankYouMessage.textContent = 'This date has a pending request ahead of you—our team will reach out right away if it opens up.';
+                    } else {
+                        thankYouBadge.textContent = 'PENDING';
+                        thankYouTitle.textContent = 'Thank You!';
+                        thankYouMessage.textContent = 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
                     }
-                } catch (calErr) {
-                    console.error('Calendar request failed:', calErr);
-                }
-
-                formData.set('calendar_status', calendarSaved ? 'Saved to your Google Calendar' : 'NOT saved to the calendar - please add it by hand');
-                formData.set('booking_status', finalType.toUpperCase());
-
-                // Step 2: email notification through Web3Forms
-                let emailSent = false;
-                try {
-                    const mailRes = await fetchWithTimeout(contactForm.action, {
-                        method: 'POST',
-                        headers: { 'Accept': 'application/json' },
-                        body: formData
-                    }, 20000);
-                    const mailResult = await mailRes.json();
-                    emailSent = mailResult.success === true;
-                    if (!emailSent) console.error('Web3Forms rejected the submission:', mailResult);
-                } catch (mailErr) {
-                    console.error('Web3Forms request failed:', mailErr);
-                }
-
-                if (!calendarSaved && !emailSent) {
-                    alert('Sorry, something went wrong and your request did not go through. Please try again, or text/call (563) 279-0966.');
+                    contactForm.style.display = 'none';
+                    thankYouCard.style.display = 'flex';
+                } catch (error) {
+                    alert('Connection error. Please try again!');
                     submitBtn.disabled = false;
-                    submitBtn.innerText = idleLabel;
-                    return;
+                    submitBtn.innerText = selectedDateStatus === 'pending' ? 'Join Waitlist' : 'Request Date';
                 }
-
-                if (finalType === 'waitlist') {
-                    thankYouBadge.textContent = 'WAITLISTED';
-                    thankYouTitle.textContent = "You're on the Waitlist!";
-                    thankYouMessage.textContent = 'This date has a pending request ahead of you—our team will reach out right away if it opens up.';
-                } else {
-                    thankYouBadge.textContent = 'PENDING';
-                    thankYouTitle.textContent = 'Thank You!';
-                    thankYouMessage.textContent = 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
-                }
-                contactForm.style.display = 'none';
-                thankYouCard.style.display = 'flex';
             });
         }
 
@@ -973,8 +827,6 @@
         if (newsletterForm) {
             newsletterForm.addEventListener('submit', async function(e) {
                 e.preventDefault();
-                const newsletterTrap = newsletterForm.querySelector('[name="botcheck"]');
-                if (newsletterTrap && newsletterTrap.checked) return;
                 newsletterBtn.disabled = true;
                 newsletterBtn.innerText = 'JOINING...';
 
@@ -984,18 +836,16 @@
                 formData.set('interests', selectedInterests);
 
                 try {
-                    const response = await fetchWithTimeout(newsletterForm.action, {
+                    const response = await fetch(newsletterForm.action, {
                         method: 'POST',
-                        headers: { 'Accept': 'application/json' },
                         body: formData
-                    }, 20000);
+                    });
                     const result = await response.json();
 
                     if (result.success) {
                         newsletterForm.style.display = 'none';
                         newsletterThankYou.style.display = 'block';
                     } else {
-                        console.error('Web3Forms rejected the newsletter signup:', result);
                         alert('Something went wrong. Please try again!');
                         newsletterBtn.disabled = false;
                         newsletterBtn.innerText = 'JOIN LIST';
