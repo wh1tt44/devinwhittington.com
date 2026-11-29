@@ -124,7 +124,10 @@
                     <div id="calendar-picker" class="calendar-card">
                         <div class="calendar-header">
                             <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="Previous Month">&lsaquo;</button>
-                            <h3 id="cal-month-label">Loading...</h3>
+                            <div class="cal-jump-controls">
+                                <select id="cal-month-select" class="cal-select" aria-label="Select Month"></select>
+                                <select id="cal-year-select" class="cal-select" aria-label="Select Year"></select>
+                            </div>
                             <button type="button" id="cal-next" class="cal-nav-btn" aria-label="Next Month">&rsaquo;</button>
                         </div>
 
@@ -147,6 +150,7 @@
                         <input type="hidden" name="access_key" value="eff25463-9958-424f-9253-eb5499c2bd37">
                         <input type="hidden" id="form-subject" name="subject" value="New Inquiry from Devo Visuals Website">
                         <input type="hidden" id="event-date" name="event_date" value="">
+                        <input type="hidden" id="submitted-at" name="submitted_at" value="">
 
                         <div class="selected-date-bar">
                             <div>
@@ -182,21 +186,52 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="project-type">Project Type</label>
-                            <select id="project-type" name="project_type" class="form-select">
-                                <option value="" disabled selected>Select service focus...</option>
-                                <option value="wedding">Wedding Videography / Photography</option>
-                                <option value="engagement">Engagement / Proposal Session</option>
-                                <option value="event">Special Event Coverage</option>
-                                <option value="commercial">Commercial / Business Highlight</option>
-                                <option value="other">Other Inquiry</option>
-                            </select>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="event-time">Event Time(s) *</label>
+                                <div class="input-na-wrap">
+                                    <input type="text" id="event-time" name="event_time" placeholder="e.g. 2:00 PM – 8:00 PM" required>
+                                    <button type="button" class="na-btn" data-na-target="event-time">N/A</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="event-location">Location / Venue *</label>
+                                <div class="input-na-wrap">
+                                    <input type="text" id="event-location" name="event_location" placeholder="Venue, City" required>
+                                    <button type="button" class="na-btn" data-na-target="event-location">N/A</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="project-type">Project Type</label>
+                                <select id="project-type" name="project_type" class="form-select">
+                                    <option value="" disabled selected>Select service focus...</option>
+                                    <option value="wedding">Wedding Videography / Photography</option>
+                                    <option value="engagement">Engagement / Proposal Session</option>
+                                    <option value="event">Special Event Coverage</option>
+                                    <option value="commercial">Commercial / Business Highlight</option>
+                                    <option value="other">Other Inquiry</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="referral-source">How did you hear about us?</label>
+                                <select id="referral-source" name="referral_source" class="form-select">
+                                    <option value="" disabled selected>Select one...</option>
+                                    <option value="Instagram">Instagram</option>
+                                    <option value="Facebook">Facebook</option>
+                                    <option value="YouTube">YouTube</option>
+                                    <option value="Google Search">Google Search</option>
+                                    <option value="Friend / Referral">Friend / Referral</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
                         </div>
 
                         <div class="form-group">
                             <label for="message">Message / Event Details *</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your event, location, or vision..." required></textarea>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your event or vision..." required></textarea>
                         </div>
 
                         <button type="submit" id="submit-btn" class="btn btn-submit">Request Date</button>
@@ -391,9 +426,21 @@
             });
         }
 
+        // One-tap N/A buttons for Event Time & Location
+        document.querySelectorAll('.na-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetInput = document.getElementById(btn.dataset.naTarget);
+                if (targetInput) {
+                    targetInput.value = 'N/A';
+                    targetInput.focus();
+                }
+            });
+        });
+
         // ===== Google Calendar Availability Picker =====
         const calendarPicker = document.getElementById('calendar-picker');
-        const calMonthLabel = document.getElementById('cal-month-label');
+        const calMonthSelect = document.getElementById('cal-month-select');
+        const calYearSelect = document.getElementById('cal-year-select');
         const calDaysGrid = document.getElementById('cal-days');
         const calStatusNote = document.getElementById('cal-status-note');
         const calPrevBtn = document.getElementById('cal-prev');
@@ -401,6 +448,7 @@
 
         const contactForm = document.getElementById('devo-contact-form');
         const eventDateInput = document.getElementById('event-date');
+        const submittedAtInput = document.getElementById('submitted-at');
         const formSubjectInput = document.getElementById('form-subject');
         const selectedDateBadge = document.getElementById('selected-date-badge');
         const selectedDateText = document.getElementById('selected-date-text');
@@ -424,8 +472,36 @@
             'July', 'August', 'September', 'October', 'November', 'December'
         ];
 
+        // Populate Month & Year dropdowns (current year through +3 years)
+        if (calMonthSelect && calYearSelect) {
+            monthNames.forEach((name, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = name;
+                calMonthSelect.appendChild(opt);
+            });
+
+            for (let y = today.getFullYear(); y <= today.getFullYear() + 3; y++) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = y;
+                calYearSelect.appendChild(opt);
+            }
+
+            calMonthSelect.addEventListener('change', () => {
+                viewMonth = parseInt(calMonthSelect.value, 10);
+                loadCalendarMonth(viewYear, viewMonth);
+            });
+
+            calYearSelect.addEventListener('change', () => {
+                viewYear = parseInt(calYearSelect.value, 10);
+                loadCalendarMonth(viewYear, viewMonth);
+            });
+        }
+
         async function loadCalendarMonth(year, monthIndex) {
-            calMonthLabel.textContent = `${monthNames[monthIndex]} ${year}`;
+            if (calMonthSelect) calMonthSelect.value = monthIndex;
+            if (calYearSelect) calYearSelect.value = year;
             calDaysGrid.innerHTML = '';
 
             let dayStatuses = {};
@@ -555,8 +631,23 @@
                 submitBtn.disabled = true;
                 submitBtn.innerText = 'SENDING...';
 
+                const submittedAt = new Date().toLocaleString('en-US', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short'
+                });
+                if (submittedAtInput) submittedAtInput.value = submittedAt;
+
                 const formData = new FormData(contactForm);
                 let finalType = selectedDateStatus === 'pending' ? 'waitlist' : 'pending';
+
+                const calendarMessage = [
+                    `Submitted At: ${submittedAt}`,
+                    `Event Time(s): ${formData.get('event_time') || 'N/A'}`,
+                    `Location / Venue: ${formData.get('event_location') || 'N/A'}`,
+                    `Heard About Us: ${formData.get('referral_source') || 'Not selected'}`,
+                    '',
+                    formData.get('message') || ''
+                ].join('\n');
 
                 try {
                     if (CALENDAR_API_URL && !CALENDAR_API_URL.includes('PASTE_YOUR')) {
@@ -570,7 +661,7 @@
                                 email: formData.get('email'),
                                 phone: formData.get('phone'),
                                 project_type: formData.get('project_type'),
-                                message: formData.get('message')
+                                message: calendarMessage
                             })
                         });
                         const calResult = await calRes.json();
