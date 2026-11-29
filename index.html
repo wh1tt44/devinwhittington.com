@@ -876,12 +876,8 @@
                     contactForm.style.display = 'none';
                     thankYouCard.style.display = 'flex';
                 } catch (error) {
+                    // Error message intentionally hidden from visitors; details go to the console (F12)
                     console.error('Booking submit failed:', error);
-                    if (error.message === 'bad-response') {
-                        showFormError(`Our booking system had a hiccup and your request may not have gone through. Please email ${CONTACT_EMAIL} or text ${CONTACT_PHONE} and we'll lock in your date.`);
-                    } else {
-                        showFormError(`We couldn't reach the booking system. Check your connection and try again, or email ${CONTACT_EMAIL} or text ${CONTACT_PHONE}.`);
-                    }
                     resetBtn();
                 }
             });
