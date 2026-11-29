@@ -1,4 +1,341 @@
-<script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devo Visuals | Professional Photography & Videography</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Devo Visuals</a>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" id="nav-menu">
+                <a href="#home" class="nav-item">Home</a>
+                <a href="#about" class="nav-item">About</a>
+                <a href="#contact-form" class="btn-cta nav-item">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- 9-photo grid background (desktop). Mobile shows a single photo. -->
+        <div class="hero-grid" aria-hidden="true">
+            <div class="hero-tile"></div>
+            <div class="hero-tile"></div>
+            <div class="hero-tile"></div>
+            <div class="hero-tile"></div>
+            <div class="hero-tile"></div>
+            <div class="hero-tile"></div>
+            <div class="hero-tile"></div>
+            <div class="hero-tile"></div>
+            <div class="hero-tile"></div>
+        </div>
+
+        <div class="container hero-content">
+            <span class="sub-heading">Mid-West Based | Film & Photo</span>
+            <h1>Cinematic Videos</h1>
+            <h3>WE DO IT RAW</h3>
+            <div class="hero-buttons">
+                <a href="#contact-form" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="glitch-bars" id="glitch-bars" aria-hidden="true"></div>
+        <div class="container about-grid">
+            <div class="about-img-wrapper">
+                <img src="pic" alt="Devin Whittington" class="about-photo">
+            </div>
+            <div class="about-text">
+                <h2>Nice to meet you<br>I am Devin Whittington</h2>
+                <p>I am a videographer and photographer who wants you to have a good experience and never force you away from anything. Do not take me seriously—but trust me, I take my work seriously. No, I haven't been holding a camera since I was bored as a kid, but I do know how to work professional equipment inside and out.</p>
+                <p>My work isn't about stiff poses or awkward corporate fluff; it's about keeping things relaxed, real, and capturing the moment exactly as it happens. Zero pressure, high impact—you live the experience, and I'll make sure you get comfortable with being on camera.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="site-footer">
+        <div class="container">
+            <div class="section-header">
+                <h2>Let's Capture Your Story</h2>
+                <p>Pick an available date below to open the booking form, or join the waitlist on pending dates.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <!-- Direct Contact & Trust Info Card -->
+                <div class="contact-info-card">
+                    <h3>Direct Contact</h3>
+                    <p class="info-intro">Prefer to talk directly? Reach out via phone or email for fast quotes and date availability.</p>
+
+                    <div class="info-items">
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <div>
+                                <strong>Location</strong>
+                                <p>Quad Cities Region (IA / IL)</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">✉️</span>
+                            <div>
+                                <strong>Email Direct</strong>
+                                <p><a href="mailto:d.whittington.work@gmail.com">d.whittington.work@gmail.com</a></p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📞</span>
+                            <div>
+                                <strong>Text</strong>
+                                <p><a href="tel:5632790966">(563) 279-0966</a></p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⚡</span>
+                            <div>
+                                <strong>Turnaround & Response</strong>
+                                <p>Replies within 24 hrs | High-Speed Delivery</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar + Booking Form Container -->
+                <div class="form-container" id="contact-form">
+                    <!-- Step 1: Availability Calendar -->
+                    <div id="calendar-picker" class="calendar-card">
+                        <div class="calendar-header">
+                            <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="Previous Month">&lsaquo;</button>
+                            <div class="cal-jump-controls">
+                                <select id="cal-month-select" class="cal-select" aria-label="Select Month"></select>
+                                <select id="cal-year-select" class="cal-select" aria-label="Select Year"></select>
+                            </div>
+                            <button type="button" id="cal-next" class="cal-nav-btn" aria-label="Next Month">&rsaquo;</button>
+                        </div>
+
+                        <div class="calendar-legend">
+                            <span><i class="legend-dot available"></i> Available</span>
+                            <span><i class="legend-dot pending"></i> Pending (Waitlist)</span>
+                            <span><i class="legend-dot booked"></i> Unavailable</span>
+                        </div>
+
+                        <div class="calendar-weekdays">
+                            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                        </div>
+
+                        <div id="cal-days" class="calendar-days"></div>
+                        <p id="cal-status-note" class="cal-status-note">Select an available or pending date to continue.</p>
+                    </div>
+
+                    <!-- Step 2: Booking Form (Appears after clicking a date) -->
+                    <form id="devo-contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" style="display: none;">
+                        <input type="hidden" name="access_key" value="eff25463-9958-424f-9253-eb5499c2bd37">
+                        <input type="hidden" id="form-subject" name="subject" value="New Inquiry from Devo Visuals Website">
+                        <input type="hidden" id="event-date" name="event_date" value="">
+                        <input type="hidden" id="submitted-at" name="submitted_at" value="">
+                        <input type="hidden" id="event-time" name="event_time" value="">
+                        <!-- Honeypot field for spam protection -->
+                        <input type="text" id="hp-field" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+
+                        <div class="selected-date-bar">
+                            <div>
+                                <span id="selected-date-badge" class="selected-badge">AVAILABLE</span>
+                                <strong id="selected-date-text"></strong>
+                            </div>
+                            <button type="button" id="change-date-btn" class="change-date-btn">Change Date</button>
+                        </div>
+
+                        <p id="waitlist-warning" class="waitlist-note" style="display: none;">
+                            This date currently has a pending request. Submit below to join the waitlist—we'll notify you if it opens up.
+                        </p>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstname">First name *</label>
+                                <input type="text" id="firstname" name="first_name" placeholder="First name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastname">Last name *</label>
+                                <input type="text" id="lastname" name="last_name" placeholder="Last name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email address *</label>
+                                <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="555-000-0000" maxlength="12" inputmode="numeric">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-start-time">Event Time(s) *</label>
+                            <div class="time-range-wrap">
+                                <select id="event-start-time" name="start_time" class="form-select" aria-label="Start Time" required>
+                                    <option value="" disabled selected>Start time...</option>
+                                    <option value="N/A">N/A</option>
+                                </select>
+                                <span class="time-sep">to</span>
+                                <select id="event-end-time" name="end_time" class="form-select" aria-label="End Time" required>
+                                    <option value="" disabled selected>End time...</option>
+                                    <option value="N/A">N/A</option>
+                                </select>
+                                <button type="button" id="time-na-btn" class="na-btn">N/A</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-location">Location / Venue *</label>
+                            <div class="location-autocomplete">
+                                <div class="input-na-wrap">
+                                    <input type="text" id="event-location" name="event_location" placeholder="Search address or venue..." autocomplete="off" required>
+                                    <button type="button" class="na-btn" data-na-target="event-location">N/A</button>
+                                </div>
+                                <div id="location-suggestions" class="location-suggestions" style="display: none;"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="project-type">Project Type</label>
+                                <select id="project-type" name="project_type" class="form-select">
+                                    <option value="" disabled selected>Select service focus...</option>
+                                    <option value="wedding">Wedding Videography / Photography</option>
+                                    <option value="engagement">Engagement / Proposal Session</option>
+                                    <option value="event">Special Event Coverage</option>
+                                    <option value="commercial">Commercial / Business Highlight</option>
+                                    <option value="other">Other Inquiry</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="referral-source">How did you hear about us?</label>
+                                <select id="referral-source" name="referral_source" class="form-select">
+                                    <option value="" disabled selected>Select one...</option>
+                                    <option value="Instagram">Instagram</option>
+                                    <option value="Facebook">Facebook</option>
+                                    <option value="YouTube">YouTube</option>
+                                    <option value="Google Search">Google Search</option>
+                                    <option value="Friend / Referral">Friend / Referral</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message / Event Details</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your event or vision... (optional)"></textarea>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="btn btn-submit">Request Date</button>
+                        <p class="form-privacy-note">🔒 Your information is private and never shared.</p>
+                    </form>
+
+                    <!-- Custom Thank You Card (Initially Hidden) -->
+                    <div id="thank-you-card" class="thank-you-card" style="display: none;">
+                        <div id="thank-you-badge" class="thank-you-badge">PENDING</div>
+                        <h3 id="thank-you-title">Thank You!</h3>
+                        <p id="thank-you-message">Your request is marked pending—our team will review your details and be in touch within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Original Footer Layout -->
+            <div class="footer-bottom-grid">
+                <div class="footer-col newsletter-col">
+                    <div class="newsletter-badge">THE INSIDER DISPATCH</div>
+                    <h3>Get Preferred Booking & Behind-the-Lens Recaps</h3>
+                    <p class="newsletter-desc">Join the VIP list for direct access to exclusive Midwest shoot dates, price drops, and creative film breakdowns.</p>
+
+                    <form id="newsletter-form" class="newsletter-form" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="eff25463-9958-424f-9253-eb5499c2bd37">
+                        <input type="hidden" name="subject" value="New VIP List Signup — The Insider Dispatch">
+
+                        <div class="interest-tags">
+                            <label class="tag-chip">
+                                <input type="checkbox" name="interest" value="Weddings" checked>
+                                <span>Weddings</span>
+                            </label>
+                            <label class="tag-chip">
+                                <input type="checkbox" name="interest" value="Commercial">
+                                <span>Commercial</span>
+                            </label>
+                            <label class="tag-chip">
+                                <input type="checkbox" name="interest" value="Events">
+                                <span>Events</span>
+                            </label>
+                        </div>
+
+                        <div class="input-with-button">
+                            <input type="email" name="email" placeholder="Enter your email address..." required>
+                            <button type="submit" id="newsletter-btn" class="btn-sub">JOIN LIST</button>
+                        </div>
+
+                        <label class="checkbox-label privacy-consent">
+                            <input type="checkbox" required>
+                            <span>I agree to receive occasional emails. Zero spam, ever.</span>
+                        </label>
+                    </form>
+
+                    <div id="newsletter-thank-you" class="thank-you-card" style="display: none; background-color: #161616; border-color: #2c2c2c; padding: 1.15rem 1rem;">
+                        <div class="thank-you-badge" style="margin-bottom: 0.55rem;">ON THE LIST</div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">You're on the VIP List!</h3>
+                        <p style="font-size: 0.82rem; line-height: 1.45;">Thanks for joining. You'll be first in line for Midwest shoot dates, price drops, and behind-the-lens breakdowns.</p>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact-form">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>FOLLOW US</h3>
+                    <ul>
+                        <li><a href="https://www.instagram.com/devovisuals" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="https://www.facebook.com/devovisuals" target="_blank" rel="noopener">Facebook</a></li>
+                        <li><a href="https://youtube.com/@devovisuals" target="_blank" rel="noopener">Youtube</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>CONTACT US</h3>
+                    <p>d.whittington.work@gmail.com</p>
+                    <p>563-279-0966</p>
+                    <p>Quad Cities Region, IA/IL</p>
+                </div>
+            </div>
+
+            <p class="copyright">&copy; 2026 Devo Visuals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Site Scripts -->
+    <script>
         const CALENDAR_API_URL = 'https://script.google.com/macros/s/AKfycbx2a1jhFZWQKyKznfmZV_w_SCSe88QImk-AdjkCvAi2uhxKqw0ejCnpqzr1GRG80Sxn/exec';
 
         // Mobile Navigation Toggle
@@ -49,7 +386,7 @@
             }
         });
 
-        // Scroll effect
+        // Scroll effect: glitch bars + hero fade
         const glitchBars = document.getElementById('glitch-bars');
         const heroContent = document.querySelector('.hero-content');
         if (glitchBars) {
@@ -243,6 +580,7 @@
         const waitlistWarning = document.getElementById('waitlist-warning');
         const changeDateBtn = document.getElementById('change-date-btn');
         const submitBtn = document.getElementById('submit-btn');
+        const hpField = document.getElementById('hp-field');
 
         const thankYouCard = document.getElementById('thank-you-card');
         const thankYouBadge = document.getElementById('thank-you-badge');
@@ -449,7 +787,7 @@
 
                 const formData = new FormData(contactForm);
                 const bookingPayload = {
-                    hp: '',
+                    hp: hpField ? hpField.value : '',
                     date: formData.get('event_date') || '',
                     first_name: formData.get('first_name') || '',
                     last_name: formData.get('last_name') || '',
@@ -535,3 +873,5 @@
         renderCalendar();
         loadAvailability(viewYear, viewMonth);
     </script>
+</body>
+</html>
