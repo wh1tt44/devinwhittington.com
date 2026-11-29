@@ -146,7 +146,9 @@
                     </div>
 
                     <!-- Step 2: Booking Form (Appears after clicking a date) -->
-                    <form id="devo-contact-form" class="contact-form" style="display: none;">
+                    <form id="devo-contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" style="display: none;">
+                        <input type="hidden" name="access_key" value="eff25463-9958-424f-9253-eb5499c2bd37">
+                        <input type="hidden" id="form-subject" name="subject" value="New Inquiry from Devo Visuals Website">
                         <input type="hidden" id="event-date" name="event_date" value="">
                         <input type="hidden" id="submitted-at" name="submitted_at" value="">
                         <input type="hidden" id="event-time" name="event_time" value="">
@@ -575,6 +577,7 @@
         const contactForm = document.getElementById('devo-contact-form');
         const eventDateInput = document.getElementById('event-date');
         const submittedAtInput = document.getElementById('submitted-at');
+        const formSubjectInput = document.getElementById('form-subject');
         const selectedDateBadge = document.getElementById('selected-date-badge');
         const selectedDateText = document.getElementById('selected-date-text');
         const waitlistWarning = document.getElementById('waitlist-warning');
@@ -705,11 +708,13 @@
                 selectedDateBadge.className = 'selected-badge pending';
                 waitlistWarning.style.display = 'block';
                 submitBtn.textContent = 'Join Waitlist';
+                if (formSubjectInput) formSubjectInput.value = `[WAITLIST] Request for ${formatted} — Devo Visuals`;
             } else {
                 selectedDateBadge.textContent = 'AVAILABLE';
                 selectedDateBadge.className = 'selected-badge available';
                 waitlistWarning.style.display = 'none';
                 submitBtn.textContent = 'Request Date';
+                if (formSubjectInput) formSubjectInput.value = `[PENDING] Booking Request for ${formatted} — Devo Visuals`;
             }
 
             calendarPicker.style.display = 'none';
@@ -747,7 +752,7 @@
 
         loadCalendarMonth(viewYear, viewMonth);
 
-        // Contact Form Submission (Google Calendar + Direct Email via Apps Script)
+        // Contact Form Submission (Google Calendar + Web3Forms)
         if (contactForm) {
             contactForm.addEventListener('submit', async function(e) {
                 e.preventDefault();
@@ -762,6 +767,7 @@
                 if (submittedAtInput) submittedAtInput.value = submittedAt;
 
                 const formData = new FormData(contactForm);
+                let finalType = selectedDateStatus === 'pending' ? 'waitlist' : 'pending';
 
                 const calendarMessage = [
                     `Submitted At: ${submittedAt}`,
@@ -800,7 +806,21 @@
                         return;
                     }
 
-                    if (calResult.bookingType === 'waitlist') {
+                    if (calResult.bookingType) {
+                        finalType = calResult.bookingType;
+                    }
+
+                    // Send to Web3Forms; if it hits its monthly limit, calendar still succeeded
+                    try {
+                        await fetch(contactForm.action, {
+                            method: 'POST',
+                            body: formData
+                        });
+                    } catch (web3Err) {
+                        // Calendar already saved the booking
+                    }
+
+                    if (finalType === 'waitlist') {
                         thankYouBadge.textContent = 'WAITLISTED';
                         thankYouTitle.textContent = "You're on the Waitlist!";
                         thankYouMessage.textContent = 'This date has a pending request ahead of you—our team will reach out right away if it opens up.';
