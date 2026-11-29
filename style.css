@@ -332,17 +332,15 @@ body {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
     gap: 3rem;
-    margin-bottom: 4rem;
-    align-items: start;
+    margin-bottom: 5rem;
+    align-items: stretch;
 }
 
 .contact-info-card {
     background-color: var(--bg-dark);
     border: 1px solid var(--border);
-    padding: 2rem;
+    padding: 2.5rem;
     border-radius: 8px;
-    display: flex;
-    flex-direction: column;
 }
 
 .contact-info-card h3 {
@@ -354,37 +352,24 @@ body {
 .info-intro {
     color: var(--text-muted);
     font-size: 0.95rem;
-    margin-bottom: 1.4rem;
+    margin-bottom: 2rem;
 }
 
 .info-items {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: 1.5rem;
 }
 
 .info-item {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
 }
 
 .info-icon {
-    flex: 0 0 42px;
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.3rem;
     line-height: 1;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-}
-
-.info-item p {
-    margin: 0;
 }
 
 .info-item strong {
@@ -1138,38 +1123,8 @@ body {
 }
 
 
-/* ===== Direct Contact: bottom section ===== */
-.info-bottom {
-    margin-top: 1.6rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--border);
-}
-
-.info-socials {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-}
-
-.info-socials a {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-decoration: none;
-    padding: 0.4rem 0.85rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    transition: var(--transition);
-}
-
-.info-socials a:hover {
-    color: var(--text-main);
-    border-color: var(--text-main);
-}
-
 @media (max-width: 768px) {
     .contact-info-card { padding: 1.5rem; }
-    .info-bottom { margin-top: 1.6rem; }
 }
 
 /* ===== Thank-you bell ===== */
@@ -1216,3 +1171,49 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .thank-you-bell svg, .bell-dot { animation: none; }
 }
+
+
+/* ===== Compact booking form (height matches the Direct Contact card) ===== */
+/* Labels stay in the page for screen readers; placeholders do the visible work */
+.contact-form .form-group > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.contact-form {
+    flex: 1;
+    gap: 0.65rem;
+    justify-content: space-between; /* spreads evenly if the card is taller */
+}
+
+.contact-form .form-group { gap: 0; }
+
+.selected-date-bar { padding: 0.5rem 0.9rem; }
+
+.selected-date-bar > div {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.selected-date-bar strong {
+    margin-top: 0;
+    display: inline;
+}
+
+.form-group textarea {
+    min-height: 42px;
+    height: 42px;
+    padding: 0.6rem 0.85rem;
+    resize: vertical;
+}
+
+.btn-submit { margin-top: 0; padding: 0.75rem; }
+.form-privacy-note { margin: 0; }
