@@ -1220,3 +1220,57 @@ body {
 
 .btn-submit { margin-top: 0; padding: 0.75rem; }
 .form-privacy-note { margin: 0; }
+
+
+/* ===== Even columns: form + thank-you card both match the Direct Contact card ===== */
+.contact-form {
+    background-color: #000000;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.contact-form .selected-date-bar {
+    background-color: var(--bg-card);
+}
+
+/* Direct Contact text: a little more breathing room */
+.info-intro { line-height: 1.8; }
+.info-item strong { margin-bottom: 0.3rem; }
+.info-item p, .info-item a { line-height: 1.6; }
+
+/* Thank-you card (after sending): fills the same height, text spaced out */
+#thank-you-card {
+    flex: 1;
+    padding: 3.5rem 2.5rem;
+    border-radius: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+#thank-you-card .thank-you-bell { margin-bottom: 1.6rem; }
+
+#thank-you-card .thank-you-badge {
+    letter-spacing: 0.2em;
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 1.8rem;
+}
+
+#thank-you-card h3 {
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-bottom: 1.3rem;
+}
+
+#thank-you-card p {
+    font-size: 1rem;
+    line-height: 1.9;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .contact-form { padding: 1.25rem; }
+    #thank-you-card { padding: 2.5rem 1.5rem; }
+}
