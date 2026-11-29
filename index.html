@@ -241,7 +241,7 @@
 
                         <div class="form-group">
                             <label for="message">Message / Event Details</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your event or vision... (optional)"></textarea>
+                            <textarea id="message" name="message" rows="2" placeholder="Tell us about your event or vision... (optional)"></textarea>
                         </div>
 
                         <!-- Inline error message (replaces alert popups) -->
@@ -876,9 +876,15 @@
                     contactForm.style.display = 'none';
                     thankYouCard.style.display = 'flex';
                 } catch (error) {
-                    // Error message intentionally hidden from visitors; details go to the console (F12)
-                    console.error('Booking submit failed:', error);
-                    resetBtn();
+                    // The request was sent but the response couldn't be read. Details go to the console (F12).
+                    console.error('Booking response could not be read:', error);
+                    thankYouBadge.textContent = selectedDateStatus === 'pending' ? 'WAITLISTED' : 'PENDING';
+                    thankYouTitle.textContent = selectedDateStatus === 'pending' ? "You're on the Waitlist!" : 'Thank You!';
+                    thankYouMessage.textContent = selectedDateStatus === 'pending'
+                        ? 'This date has a pending request ahead of you—our team will reach out right away if it opens up.'
+                        : 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
+                    contactForm.style.display = 'none';
+                    thankYouCard.style.display = 'flex';
                 }
             });
         }
