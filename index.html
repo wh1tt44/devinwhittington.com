@@ -73,83 +73,9 @@
         </div>
     </section>
 
-    <!-- What Are You Planning Section -->
-    <section id="planning" class="planning-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="sub-heading">Tailored Coverage</span>
-                <h2>What Are You Planning?</h2>
-                <p>Pick your project below to jump straight to booking with it selected.</p>
-            </div>
-
-            <div class="planning-grid">
-                <div class="planning-card">
-                    <button type="button" class="planning-toggle" aria-expanded="false">
-                        <span class="planning-header-text">
-                            <span class="planning-tag">01 / WEDDINGS</span>
-                            <span class="planning-title">Weddings</span>
-                        </span>
-                        <span class="planning-arrow" aria-hidden="true">+</span>
-                    </button>
-                    <div class="planning-body">
-                        <p>Full-day cinematic wedding films and timeless photo coverage—real emotion without stiff posing.</p>
-                        <a href="#contact-form" class="btn btn-secondary planning-btn" data-project="wedding">Plan Wedding</a>
-                    </div>
-                </div>
-
-                <div class="planning-card">
-                    <button type="button" class="planning-toggle" aria-expanded="false">
-                        <span class="planning-header-text">
-                            <span class="planning-tag">02 / ENGAGEMENTS</span>
-                            <span class="planning-title">Engagements</span>
-                        </span>
-                        <span class="planning-arrow" aria-hidden="true">+</span>
-                    </button>
-                    <div class="planning-body">
-                        <p>Relaxed couples sessions, surprise proposals, and save-the-date films tailored to your vibe.</p>
-                        <a href="#contact-form" class="btn btn-secondary planning-btn" data-project="engagement">Plan Engagement</a>
-                    </div>
-                </div>
-
-                <div class="planning-card">
-                    <button type="button" class="planning-toggle" aria-expanded="false">
-                        <span class="planning-header-text">
-                            <span class="planning-tag">03 / EVENTS</span>
-                            <span class="planning-title">Special Events</span>
-                        </span>
-                        <span class="planning-arrow" aria-hidden="true">+</span>
-                    </button>
-                    <div class="planning-body">
-                        <p>Live events, celebrations, and milestone recaps shot raw and edited with high-impact pacing.</p>
-                        <a href="#contact-form" class="btn btn-secondary planning-btn" data-project="event">Book Event</a>
-                    </div>
-                </div>
-
-                <div class="planning-card">
-                    <button type="button" class="planning-toggle" aria-expanded="false">
-                        <span class="planning-header-text">
-                            <span class="planning-tag">04 / COMMERCIAL &amp; MORE</span>
-                            <span class="planning-title">Commercial &amp; Etc.</span>
-                        </span>
-                        <span class="planning-arrow" aria-hidden="true">+</span>
-                    </button>
-                    <div class="planning-body">
-                        <p>Business highlights, brand promos, portraits, and custom shoots built to stand out.</p>
-                        <a href="#contact-form" class="btn btn-secondary planning-btn" data-project="commercial">Start Project</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Full-Width Feature Banner Section -->
     <section id="portfolio" class="portfolio-section">
-        <div class="portfolio-banner">
-            <div class="portfolio-banner-content">
-                <h2>Moments You'll<br>Have Forever</h2>
-                <a href="https://youtube.com/@devovisuals" target="_blank" rel="noopener" class="banner-link">Watch Films on YouTube &rarr;</a>
-            </div>
-        </div>
+        <div class="portfolio-banner" aria-label="Wedding arch dress photo"></div>
     </section>
 
     <!-- Contact & Footer Section -->
@@ -305,7 +231,6 @@
                     <ul>
                         <li><a href="#home">Home</a></li>
                         <li><a href="#about">About</a></li>
-                        <li><a href="#planning">Planning</a></li>
                         <li><a href="#portfolio">Portfolio</a></li>
                     </ul>
                 </div>
@@ -352,27 +277,6 @@
             });
         }
 
-        // Mobile Dropdown Toggle for "What Are You Planning?"
-        const planningCards = document.querySelectorAll('.planning-card');
-        planningCards.forEach(card => {
-            const toggleBtn = card.querySelector('.planning-toggle');
-            if (!toggleBtn) return;
-
-            toggleBtn.addEventListener('click', () => {
-                if (window.innerWidth > 768) return;
-                const isOpen = card.classList.contains('open');
-                planningCards.forEach(c => {
-                    c.classList.remove('open');
-                    const btn = c.querySelector('.planning-toggle');
-                    if (btn) btn.setAttribute('aria-expanded', 'false');
-                });
-                if (!isOpen) {
-                    card.classList.add('open');
-                    toggleBtn.setAttribute('aria-expanded', 'true');
-                }
-            });
-        });
-
         // Center the section when any in-page anchor button/link (except #home) is clicked
         document.querySelectorAll('a[href^="#"]').forEach(link => {
             const href = link.getAttribute('href');
@@ -386,13 +290,6 @@
                     const target = document.getElementById(href.slice(1));
                     if (!target) return;
                     e.preventDefault();
-
-                    const projectType = link.dataset.project;
-                    const projectSelect = document.getElementById('project-type');
-                    if (projectType && projectSelect) {
-                        projectSelect.value = projectType;
-                    }
-
                     target.scrollIntoView({
                         behavior: 'smooth',
                         block: 'center'
