@@ -1,339 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Devo Visuals | Professional Photography & Videography</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-
-    <!-- Header / Navigation -->
-    <header class="site-header">
-        <div class="container nav-container">
-            <a href="#home" class="logo">Devo Visuals</a>
-
-            <!-- Mobile Menu Toggle Button -->
-            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
-
-            <!-- Navigation Links -->
-            <nav class="nav-links" id="nav-menu">
-                <a href="#home" class="nav-item">Home</a>
-                <a href="#about" class="nav-item">About</a>
-                <a href="#contact-form" class="btn-cta nav-item">Contact Us</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <!-- 9-photo grid background (desktop). Mobile shows a single photo. -->
-        <div class="hero-grid" aria-hidden="true">
-            <div class="hero-tile"></div>
-            <div class="hero-tile"></div>
-            <div class="hero-tile"></div>
-            <div class="hero-tile"></div>
-            <div class="hero-tile"></div>
-            <div class="hero-tile"></div>
-            <div class="hero-tile"></div>
-            <div class="hero-tile"></div>
-            <div class="hero-tile"></div>
-        </div>
-
-        <div class="container hero-content">
-            <span class="sub-heading">Mid-West Based | Film & Photo</span>
-            <h1>Cinematic Videos</h1>
-            <h3>WE DO IT RAW</h3>
-            <div class="hero-buttons">
-                <a href="#contact-form" class="btn btn-primary">Book Now</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="glitch-bars" id="glitch-bars" aria-hidden="true"></div>
-        <div class="container about-grid">
-            <div class="about-img-wrapper">
-                <img src="pic" alt="Devin Whittington" class="about-photo">
-            </div>
-            <div class="about-text">
-                <h2>Nice to meet you<br>I am Devin Whittington</h2>
-                <p>I am a videographer and photographer who wants you to have a good experience and never force you away from anything. Do not take me seriously—but trust me, I take my work seriously. No, I haven't been holding a camera since I was bored as a kid, but I do know how to work professional equipment inside and out.</p>
-                <p>My work isn't about stiff poses or awkward corporate fluff; it's about keeping things relaxed, real, and capturing the moment exactly as it happens. Zero pressure, high impact—you live the experience, and I'll make sure you get comfortable with being on camera.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact & Footer Section -->
-    <footer id="contact" class="site-footer">
-        <div class="container">
-            <div class="section-header">
-                <h2>Let's Capture Your Story</h2>
-                <p>Pick an available date below to open the booking form, or join the waitlist on pending dates.</p>
-            </div>
-
-            <div class="contact-wrapper">
-                <!-- Direct Contact & Trust Info Card -->
-                <div class="contact-info-card">
-                    <h3>Direct Contact</h3>
-                    <p class="info-intro">Prefer to talk directly? Reach out via phone or email for fast quotes and date availability.</p>
-
-                    <div class="info-items">
-                        <div class="info-item">
-                            <span class="info-icon">📍</span>
-                            <div>
-                                <strong>Location</strong>
-                                <p>Quad Cities Region (IA / IL)</p>
-                            </div>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">✉️</span>
-                            <div>
-                                <strong>Email Direct</strong>
-                                <p><a href="mailto:d.whittington.work@gmail.com">d.whittington.work@gmail.com</a></p>
-                            </div>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">📞</span>
-                            <div>
-                                <strong>Text</strong>
-                                <p><a href="tel:5632790966">(563) 279-0966</a></p>
-                            </div>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">⚡</span>
-                            <div>
-                                <strong>Turnaround & Response</strong>
-                                <p>Replies within 24 hrs | High-Speed Delivery</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Calendar + Booking Form Container -->
-                <div class="form-container" id="contact-form">
-                    <!-- Step 1: Availability Calendar -->
-                    <div id="calendar-picker" class="calendar-card">
-                        <div class="calendar-header">
-                            <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="Previous Month">&lsaquo;</button>
-                            <div class="cal-jump-controls">
-                                <select id="cal-month-select" class="cal-select" aria-label="Select Month"></select>
-                                <select id="cal-year-select" class="cal-select" aria-label="Select Year"></select>
-                            </div>
-                            <button type="button" id="cal-next" class="cal-nav-btn" aria-label="Next Month">&rsaquo;</button>
-                        </div>
-
-                        <div class="calendar-legend">
-                            <span><i class="legend-dot available"></i> Available</span>
-                            <span><i class="legend-dot pending"></i> Pending (Waitlist)</span>
-                            <span><i class="legend-dot booked"></i> Unavailable</span>
-                        </div>
-
-                        <div class="calendar-weekdays">
-                            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-                        </div>
-
-                        <div id="cal-days" class="calendar-days"></div>
-                        <p id="cal-status-note" class="cal-status-note">Select an available or pending date to continue.</p>
-                    </div>
-
-                    <!-- Step 2: Booking Form (Appears after clicking a date) -->
-                    <form id="devo-contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" style="display: none;">
-                        <input type="hidden" name="access_key" value="eff25463-9958-424f-9253-eb5499c2bd37">
-                        <input type="hidden" id="form-subject" name="subject" value="New Inquiry from Devo Visuals Website">
-                        <input type="hidden" id="event-date" name="event_date" value="">
-                        <input type="hidden" id="submitted-at" name="submitted_at" value="">
-                        <input type="hidden" id="event-time" name="event_time" value="">
-
-                        <div class="selected-date-bar">
-                            <div>
-                                <span id="selected-date-badge" class="selected-badge">AVAILABLE</span>
-                                <strong id="selected-date-text"></strong>
-                            </div>
-                            <button type="button" id="change-date-btn" class="change-date-btn">Change Date</button>
-                        </div>
-
-                        <p id="waitlist-warning" class="waitlist-note" style="display: none;">
-                            This date currently has a pending request. Submit below to join the waitlist—we'll notify you if it opens up.
-                        </p>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="firstname">First name *</label>
-                                <input type="text" id="firstname" name="first_name" placeholder="First name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="lastname">Last name *</label>
-                                <input type="text" id="lastname" name="last_name" placeholder="Last name" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="email">Email address *</label>
-                                <input type="email" id="email" name="email" placeholder="name@example.com" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="phone">Phone number</label>
-                                <input type="tel" id="phone" name="phone" placeholder="555-000-0000" maxlength="12" inputmode="numeric">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="event-start-time">Event Time(s) *</label>
-                            <div class="time-range-wrap">
-                                <select id="event-start-time" class="form-select" aria-label="Start Time" required>
-                                    <option value="" disabled selected>Start time...</option>
-                                    <option value="N/A">N/A</option>
-                                </select>
-                                <span class="time-sep">to</span>
-                                <select id="event-end-time" class="form-select" aria-label="End Time" required>
-                                    <option value="" disabled selected>End time...</option>
-                                    <option value="N/A">N/A</option>
-                                </select>
-                                <button type="button" id="time-na-btn" class="na-btn">N/A</button>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="event-location">Location / Venue *</label>
-                            <div class="location-autocomplete">
-                                <div class="input-na-wrap">
-                                    <input type="text" id="event-location" name="event_location" placeholder="Search address or venue..." autocomplete="off" required>
-                                    <button type="button" class="na-btn" data-na-target="event-location">N/A</button>
-                                </div>
-                                <div id="location-suggestions" class="location-suggestions" style="display: none;"></div>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="project-type">Project Type</label>
-                                <select id="project-type" name="project_type" class="form-select">
-                                    <option value="" disabled selected>Select service focus...</option>
-                                    <option value="wedding">Wedding Videography / Photography</option>
-                                    <option value="engagement">Engagement / Proposal Session</option>
-                                    <option value="event">Special Event Coverage</option>
-                                    <option value="commercial">Commercial / Business Highlight</option>
-                                    <option value="other">Other Inquiry</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="referral-source">How did you hear about us?</label>
-                                <select id="referral-source" name="referral_source" class="form-select">
-                                    <option value="" disabled selected>Select one...</option>
-                                    <option value="Instagram">Instagram</option>
-                                    <option value="Facebook">Facebook</option>
-                                    <option value="YouTube">YouTube</option>
-                                    <option value="Google Search">Google Search</option>
-                                    <option value="Friend / Referral">Friend / Referral</option>
-                                    <option value="Other">Other</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Message / Event Details</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your event or vision... (optional)"></textarea>
-                        </div>
-
-                        <button type="submit" id="submit-btn" class="btn btn-submit">Request Date</button>
-                        <p class="form-privacy-note">🔒 Your information is private and never shared.</p>
-                    </form>
-
-                    <!-- Custom Thank You Card (Initially Hidden) -->
-                    <div id="thank-you-card" class="thank-you-card" style="display: none;">
-                        <div id="thank-you-badge" class="thank-you-badge">PENDING</div>
-                        <h3 id="thank-you-title">Thank You!</h3>
-                        <p id="thank-you-message">Your request is marked pending—our team will review your details and be in touch within 24 hours.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Original Footer Layout -->
-            <div class="footer-bottom-grid">
-                <div class="footer-col newsletter-col">
-                    <div class="newsletter-badge">THE INSIDER DISPATCH</div>
-                    <h3>Get Preferred Booking & Behind-the-Lens Recaps</h3>
-                    <p class="newsletter-desc">Join the VIP list for direct access to exclusive Midwest shoot dates, price drops, and creative film breakdowns.</p>
-
-                    <form id="newsletter-form" class="newsletter-form" action="https://api.web3forms.com/submit" method="POST">
-                        <input type="hidden" name="access_key" value="eff25463-9958-424f-9253-eb5499c2bd37">
-                        <input type="hidden" name="subject" value="New VIP List Signup — The Insider Dispatch">
-
-                        <div class="interest-tags">
-                            <label class="tag-chip">
-                                <input type="checkbox" name="interest" value="Weddings" checked>
-                                <span>Weddings</span>
-                            </label>
-                            <label class="tag-chip">
-                                <input type="checkbox" name="interest" value="Commercial">
-                                <span>Commercial</span>
-                            </label>
-                            <label class="tag-chip">
-                                <input type="checkbox" name="interest" value="Events">
-                                <span>Events</span>
-                            </label>
-                        </div>
-
-                        <div class="input-with-button">
-                            <input type="email" name="email" placeholder="Enter your email address..." required>
-                            <button type="submit" id="newsletter-btn" class="btn-sub">JOIN LIST</button>
-                        </div>
-
-                        <label class="checkbox-label privacy-consent">
-                            <input type="checkbox">
-                            <span>I agree to receive occasional emails. Zero spam, ever.</span>
-                        </label>
-                    </form>
-
-                    <div id="newsletter-thank-you" class="thank-you-card" style="display: none; background-color: #161616; border-color: #2c2c2c; padding: 1.15rem 1rem;">
-                        <div class="thank-you-badge" style="margin-bottom: 0.55rem;">ON THE LIST</div>
-                        <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">You're on the VIP List!</h3>
-                        <p style="font-size: 0.82rem; line-height: 1.45;">Thanks for joining. You'll be first in line for Midwest shoot dates, price drops, and behind-the-lens breakdowns.</p>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#contact-form">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>FOLLOW US</h3>
-                    <ul>
-                        <li><a href="https://www.instagram.com/devovisuals" target="_blank" rel="noopener">Instagram</a></li>
-                        <li><a href="https://www.facebook.com/devovisuals" target="_blank" rel="noopener">Facebook</a></li>
-                        <li><a href="https://youtube.com/@devovisuals" target="_blank" rel="noopener">Youtube</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>CONTACT US</h3>
-                    <p>d.whittington.work@gmail.com</p>
-                    <p>563-279-0966</p>
-                    <p>Quad Cities Region, IA/IL</p>
-                </div>
-            </div>
-
-            <p class="copyright">&copy; 2026 Devo Visuals. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Site Scripts -->
-    <script>
+<script>
         const CALENDAR_API_URL = 'https://script.google.com/macros/s/AKfycbx2a1jhFZWQKyKznfmZV_w_SCSe88QImk-AdjkCvAi2uhxKqw0ejCnpqzr1GRG80Sxn/exec';
 
         // Mobile Navigation Toggle
@@ -354,7 +19,7 @@
             });
         }
 
-        // Center the section when any in-page anchor button/link (except #home) is clicked
+        // Smooth anchor scroll
         document.querySelectorAll('a[href^="#"]').forEach(link => {
             const href = link.getAttribute('href');
             if (href === '#home' || href === '#') {
@@ -367,15 +32,11 @@
                     const target = document.getElementById(href.slice(1));
                     if (!target) return;
                     e.preventDefault();
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center'
-                    });
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 });
             }
         });
 
-        // Arriving from another page: center target hash if present, otherwise start at top
         window.addEventListener('load', () => {
             const id = window.location.hash.slice(1);
             if (id) {
@@ -388,7 +49,7 @@
             }
         });
 
-        // Scroll effect: glitch bars slide + hero text drifts and fades
+        // Scroll effect
         const glitchBars = document.getElementById('glitch-bars');
         const heroContent = document.querySelector('.hero-content');
         if (glitchBars) {
@@ -422,7 +83,7 @@
             window.addEventListener('resize', updateScrollEffect);
         }
 
-        // Auto-format phone number with dashes (555-000-0000)
+        // Auto-format phone number (555-000-0000)
         const phoneInput = document.getElementById('phone');
         if (phoneInput) {
             phoneInput.addEventListener('input', (e) => {
@@ -483,7 +144,7 @@
             });
         }
 
-        // One-tap N/A button for Location
+        // One-tap N/A & Photon Autocomplete for Location
         const locationInput = document.getElementById('event-location');
         const locationSuggestions = document.getElementById('location-suggestions');
 
@@ -500,7 +161,6 @@
             });
         });
 
-        // Worldwide Address / Venue Autocomplete (Photon / OpenStreetMap)
         let locationDebounce;
         if (locationInput && locationSuggestions) {
             locationInput.addEventListener('input', () => {
@@ -565,7 +225,7 @@
             });
         }
 
-        // ===== Google Calendar Availability Picker =====
+        // ===== Calendar & Booking Form =====
         const calendarPicker = document.getElementById('calendar-picker');
         const calMonthSelect = document.getElementById('cal-month-select');
         const calYearSelect = document.getElementById('cal-year-select');
@@ -592,15 +252,108 @@
         const today = new Date();
         const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
         let viewYear = today.getFullYear();
-        let viewMonth = today.getMonth(); // 0-indexed
+        let viewMonth = today.getMonth();
         let selectedDateStatus = 'available';
+        let dateStatuses = {}; // keyed by "YYYY-MM-DD" -> "booked" | "pending"
 
         const monthNames = [
             'January', 'February', 'March', 'April', 'May', 'June',
             'July', 'August', 'September', 'October', 'November', 'December'
         ];
 
-        // Populate Month & Year dropdowns (current year through +3 years)
+        function formatIsoDate(year, monthIndex, day) {
+            return `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        }
+
+        async function loadAvailability(year = viewYear, monthIndex = viewMonth) {
+            if (!CALENDAR_API_URL) return;
+            try {
+                const url = `${CALENDAR_API_URL}?year=${year}&month=${monthIndex + 1}`;
+                const res = await fetch(url);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && data.status === 'ok' && data.days) {
+                    dateStatuses = { ...dateStatuses, ...data.days };
+                    renderCalendar();
+                }
+            } catch (err) {
+                console.warn('Could not load calendar availability:', err);
+            }
+        }
+
+        function renderCalendar() {
+            if (!calDaysGrid) return;
+            calDaysGrid.innerHTML = '';
+
+            if (calMonthSelect) calMonthSelect.value = viewMonth;
+            if (calYearSelect) calYearSelect.value = viewYear;
+
+            const firstDayOfMonth = new Date(viewYear, viewMonth, 1).getDay();
+            const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+            for (let i = 0; i < firstDayOfMonth; i++) {
+                const emptyCell = document.createElement('span');
+                emptyCell.className = 'cal-day empty';
+                calDaysGrid.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const cellDate = new Date(viewYear, viewMonth, day);
+                const iso = formatIsoDate(viewYear, viewMonth, day);
+                const isPast = cellDate < todayMidnight;
+                const status = isPast ? 'booked' : (dateStatuses[iso] || 'available');
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `cal-day ${status}`;
+                btn.textContent = day;
+                btn.disabled = status === 'booked';
+
+                if (status !== 'booked') {
+                    btn.addEventListener('click', () => selectDate(cellDate, iso, status));
+                }
+
+                calDaysGrid.appendChild(btn);
+            }
+        }
+
+        function selectDate(dateObj, isoStr, status) {
+            selectedDateStatus = status;
+            if (eventDateInput) eventDateInput.value = isoStr;
+            if (submittedAtInput) submittedAtInput.value = new Date().toISOString();
+
+            const formattedLabel = dateObj.toLocaleDateString('en-US', {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+
+            if (selectedDateText) selectedDateText.textContent = formattedLabel;
+
+            if (status === 'pending') {
+                if (selectedDateBadge) {
+                    selectedDateBadge.textContent = 'PENDING (WAITLIST)';
+                    selectedDateBadge.className = 'selected-badge pending';
+                }
+                if (waitlistWarning) waitlistWarning.style.display = 'block';
+                if (submitBtn) submitBtn.textContent = 'Join Waitlist';
+                if (formSubjectInput) formSubjectInput.value = `Waitlist Request (${isoStr}) — Devo Visuals`;
+            } else {
+                if (selectedDateBadge) {
+                    selectedDateBadge.textContent = 'AVAILABLE';
+                    selectedDateBadge.className = 'selected-badge available';
+                }
+                if (waitlistWarning) waitlistWarning.style.display = 'none';
+                if (submitBtn) submitBtn.textContent = 'Request Date';
+                if (formSubjectInput) formSubjectInput.value = `Booking Request (${isoStr}) — Devo Visuals`;
+            }
+
+            if (calendarPicker) calendarPicker.style.display = 'none';
+            if (thankYouCard) thankYouCard.style.display = 'none';
+            if (contactForm) contactForm.style.display = 'flex';
+        }
+
         if (calMonthSelect && calYearSelect) {
             monthNames.forEach((name, idx) => {
                 const opt = document.createElement('option');
@@ -617,114 +370,15 @@
             }
 
             calMonthSelect.addEventListener('change', () => {
-                viewMonth = parseInt(calMonthSelect.value, 10);
-                loadCalendarMonth(viewYear, viewMonth);
+                viewMonth = Number(calMonthSelect.value);
+                renderCalendar();
+                loadAvailability(viewYear, viewMonth);
             });
 
             calYearSelect.addEventListener('change', () => {
-                viewYear = parseInt(calYearSelect.value, 10);
-                loadCalendarMonth(viewYear, viewMonth);
-            });
-        }
-
-        async function loadCalendarMonth(year, monthIndex) {
-            if (calMonthSelect) calMonthSelect.value = monthIndex;
-            if (calYearSelect) calYearSelect.value = year;
-            calDaysGrid.innerHTML = '';
-
-            let dayStatuses = {};
-            if (CALENDAR_API_URL && !CALENDAR_API_URL.includes('PASTE_YOUR')) {
-                calStatusNote.textContent = 'Checking calendar availability...';
-                try {
-                    const res = await fetch(`${CALENDAR_API_URL}?year=${year}&month=${monthIndex + 1}`);
-                    const data = await res.json();
-                    if (data.status === 'ok' && data.days) {
-                        dayStatuses = data.days;
-                    }
-                    calStatusNote.textContent = 'Select an available or pending date to continue.';
-                } catch (err) {
-                    calStatusNote.textContent = 'Could not sync calendar right now—all future dates shown open.';
-                }
-            } else {
-                calStatusNote.textContent = 'Select a date to open the booking form.';
-            }
-
-            const firstDayOfMonth = new Date(year, monthIndex, 1).getDay();
-            const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-
-            for (let i = 0; i < firstDayOfMonth; i++) {
-                const spacer = document.createElement('span');
-                spacer.className = 'cal-day empty';
-                calDaysGrid.appendChild(spacer);
-            }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                const dateObj = new Date(year, monthIndex, day);
-                const yyyy = dateObj.getFullYear();
-                const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-                const dd = String(day).padStart(2, '0');
-                const dateKey = `${yyyy}-${mm}-${dd}`;
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.textContent = day;
-                btn.className = 'cal-day';
-
-                if (dateObj < todayMidnight) {
-                    btn.classList.add('past');
-                    btn.disabled = true;
-                } else {
-                    const status = dayStatuses[dateKey] || 'available';
-                    btn.classList.add(status);
-
-                    if (status === 'booked') {
-                        btn.disabled = true;
-                        btn.title = 'Unavailable';
-                    } else {
-                        btn.title = status === 'pending' ? 'Pending — Join Waitlist' : 'Available — Click to Book';
-                        btn.addEventListener('click', () => openBookingForm(dateKey, dateObj, status));
-                    }
-                }
-
-                calDaysGrid.appendChild(btn);
-            }
-        }
-
-        function openBookingForm(dateKey, dateObj, status) {
-            selectedDateStatus = status;
-            eventDateInput.value = dateKey;
-
-            const formatted = dateObj.toLocaleDateString('en-US', {
-                weekday: 'short',
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric'
-            });
-
-            selectedDateText.textContent = formatted;
-
-            if (status === 'pending') {
-                selectedDateBadge.textContent = 'PENDING · WAITLIST';
-                selectedDateBadge.className = 'selected-badge pending';
-                waitlistWarning.style.display = 'block';
-                submitBtn.textContent = 'Join Waitlist';
-                if (formSubjectInput) formSubjectInput.value = `[WAITLIST] Request for ${formatted} — Devo Visuals`;
-            } else {
-                selectedDateBadge.textContent = 'AVAILABLE';
-                selectedDateBadge.className = 'selected-badge available';
-                waitlistWarning.style.display = 'none';
-                submitBtn.textContent = 'Request Date';
-                if (formSubjectInput) formSubjectInput.value = `[PENDING] Booking Request for ${formatted} — Devo Visuals`;
-            }
-
-            calendarPicker.style.display = 'none';
-            contactForm.style.display = 'flex';
-        }
-
-        if (changeDateBtn) {
-            changeDateBtn.addEventListener('click', () => {
-                contactForm.style.display = 'none';
-                calendarPicker.style.display = 'block';
+                viewYear = Number(calYearSelect.value);
+                renderCalendar();
+                loadAvailability(viewYear, viewMonth);
             });
         }
 
@@ -735,7 +389,8 @@
                     viewMonth = 11;
                     viewYear--;
                 }
-                loadCalendarMonth(viewYear, viewMonth);
+                renderCalendar();
+                loadAvailability(viewYear, viewMonth);
             });
         }
 
@@ -746,137 +401,137 @@
                     viewMonth = 0;
                     viewYear++;
                 }
-                loadCalendarMonth(viewYear, viewMonth);
+                renderCalendar();
+                loadAvailability(viewYear, viewMonth);
             });
         }
 
-        loadCalendarMonth(viewYear, viewMonth);
+        if (changeDateBtn) {
+            changeDateBtn.addEventListener('click', () => {
+                if (contactForm) contactForm.style.display = 'none';
+                if (calendarPicker) calendarPicker.style.display = 'block';
+                if (calStatusNote) calStatusNote.textContent = 'Select an available or pending date to continue.';
+                loadAvailability(viewYear, viewMonth);
+            });
+        }
 
-        // Contact Form Submission (Google Calendar + Web3Forms)
+        async function submitToWeb3Forms(formEl, formData) {
+            const response = await fetch(formEl.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Web3Forms submission failed');
+            }
+        }
+
+        async function createCalendarBooking(payload) {
+            const response = await fetch(CALENDAR_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            if (!response.ok || result.status !== 'ok') {
+                const err = new Error(result.message || 'Calendar booking failed');
+                err.code = result.code;
+                throw err;
+            }
+            return result;
+        }
+
         if (contactForm) {
-            contactForm.addEventListener('submit', async function(e) {
+            contactForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 syncEventTime();
-                submitBtn.disabled = true;
-                submitBtn.innerText = 'SENDING...';
-
-                const submittedAt = new Date().toLocaleString('en-US', {
-                    dateStyle: 'medium',
-                    timeStyle: 'short'
-                });
-                if (submittedAtInput) submittedAtInput.value = submittedAt;
 
                 const formData = new FormData(contactForm);
-                let finalType = selectedDateStatus === 'pending' ? 'waitlist' : 'pending';
+                const bookingPayload = {
+                    hp: '',
+                    date: formData.get('event_date') || '',
+                    first_name: formData.get('first_name') || '',
+                    last_name: formData.get('last_name') || '',
+                    email: formData.get('email') || '',
+                    phone: formData.get('phone') || '',
+                    start_time: startTimeSelect ? startTimeSelect.value : '',
+                    end_time: endTimeSelect ? endTimeSelect.value : '',
+                    location: formData.get('event_location') || '',
+                    project_type: formData.get('project_type') || '',
+                    message: formData.get('message') || ''
+                };
 
-                const calendarMessage = [
-                    `Submitted At: ${submittedAt}`,
-                    `Event Time(s): ${formData.get('event_time') || 'N/A'}`,
-                    `Location / Venue: ${formData.get('event_location') || 'N/A'}`,
-                    `Heard About Us: ${formData.get('referral_source') || 'Not selected'}`,
-                    '',
-                    formData.get('message') || ''
-                ].join('\n');
+                const originalText = submitBtn ? submitBtn.textContent : '';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sending...';
+                }
 
                 try {
-                    const calRes = await fetch(CALENDAR_API_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            date: eventDateInput.value,
-                            start_time: startTimeSelect ? startTimeSelect.value : '',
-                            end_time: endTimeSelect ? endTimeSelect.value : '',
-                            location: formData.get('event_location') || '',
-                            first_name: formData.get('first_name'),
-                            last_name: formData.get('last_name'),
-                            email: formData.get('email'),
-                            phone: formData.get('phone'),
-                            project_type: formData.get('project_type'),
-                            message: calendarMessage
-                        })
-                    });
-                    const calResult = await calRes.json();
+                    const calResult = await createCalendarBooking(bookingPayload);
+                    await submitToWeb3Forms(contactForm, formData);
 
-                    if (calResult.status === 'error') {
-                        alert(calResult.message || 'That date is no longer available.');
-                        contactForm.style.display = 'none';
-                        calendarPicker.style.display = 'block';
-                        loadCalendarMonth(viewYear, viewMonth);
-                        submitBtn.disabled = false;
-                        return;
-                    }
-
-                    if (calResult.bookingType) {
-                        finalType = calResult.bookingType;
-                    }
-
-                    // Send to Web3Forms; if it hits its monthly limit, calendar still succeeded
-                    try {
-                        await fetch(contactForm.action, {
-                            method: 'POST',
-                            body: formData
-                        });
-                    } catch (web3Err) {
-                        // Calendar already saved the booking
-                    }
-
-                    if (finalType === 'waitlist') {
-                        thankYouBadge.textContent = 'WAITLISTED';
-                        thankYouTitle.textContent = "You're on the Waitlist!";
-                        thankYouMessage.textContent = 'This date has a pending request ahead of you—our team will reach out right away if it opens up.';
-                    } else {
-                        thankYouBadge.textContent = 'PENDING';
-                        thankYouTitle.textContent = 'Thank You!';
-                        thankYouMessage.textContent = 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
-                    }
                     contactForm.style.display = 'none';
-                    thankYouCard.style.display = 'flex';
-                } catch (error) {
-                    alert('Connection error. Please try again!');
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = selectedDateStatus === 'pending' ? 'Join Waitlist' : 'Request Date';
+                    if (thankYouCard) {
+                        const isWaitlist = calResult.bookingType === 'waitlist' || selectedDateStatus === 'pending';
+                        if (isWaitlist) {
+                            if (thankYouBadge) thankYouBadge.textContent = 'WAITLIST';
+                            if (thankYouTitle) thankYouTitle.textContent = "You're on the Waitlist!";
+                            if (thankYouMessage) thankYouMessage.textContent = "We've logged your waitlist request for this pending date and will reach out within 24 hours if it opens up.";
+                        } else {
+                            if (thankYouBadge) thankYouBadge.textContent = 'PENDING';
+                            if (thankYouTitle) thankYouTitle.textContent = 'Thank You!';
+                            if (thankYouMessage) thankYouMessage.textContent = 'Your request is marked pending—our team will review your details and be in touch within 24 hours.';
+                        }
+                        thankYouCard.style.display = 'flex';
+                    }
+                    loadAvailability(viewYear, viewMonth);
+                } catch (err) {
+                    alert(err.message || 'Something went wrong sending your request. Please try again or text (563) 279-0966.');
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
                 }
             });
         }
 
-        // Insider Dispatch Newsletter AJAX Submission
         const newsletterForm = document.getElementById('newsletter-form');
         const newsletterBtn = document.getElementById('newsletter-btn');
         const newsletterThankYou = document.getElementById('newsletter-thank-you');
 
         if (newsletterForm) {
-            newsletterForm.addEventListener('submit', async function(e) {
+            newsletterForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                newsletterBtn.disabled = true;
-                newsletterBtn.innerText = 'JOINING...';
-
                 const formData = new FormData(newsletterForm);
-                const selectedInterests = formData.getAll('interest').join(', ') || 'None selected';
-                formData.delete('interest');
-                formData.set('interests', selectedInterests);
+                const checkedInterests = [...newsletterForm.querySelectorAll('input[name="interest"]:checked')].map(el => el.value);
+                if (checkedInterests.length) {
+                    formData.set('interest', checkedInterests.join(', '));
+                }
+
+                const originalText = newsletterBtn ? newsletterBtn.textContent : '';
+                if (newsletterBtn) {
+                    newsletterBtn.disabled = true;
+                    newsletterBtn.textContent = 'JOINING...';
+                }
 
                 try {
-                    const response = await fetch(newsletterForm.action, {
-                        method: 'POST',
-                        body: formData
-                    });
-                    const result = await response.json();
-
-                    if (result.success) {
-                        newsletterForm.style.display = 'none';
-                        newsletterThankYou.style.display = 'block';
-                    } else {
-                        alert('Something went wrong. Please try again!');
+                    await submitToWeb3Forms(newsletterForm, formData);
+                    newsletterForm.style.display = 'none';
+                    if (newsletterThankYou) newsletterThankYou.style.display = 'flex';
+                } catch (err) {
+                    alert('Something went wrong joining the list. Please try again.');
+                } finally {
+                    if (newsletterBtn) {
                         newsletterBtn.disabled = false;
-                        newsletterBtn.innerText = 'JOIN LIST';
+                        newsletterBtn.textContent = originalText;
                     }
-                } catch (error) {
-                    alert('Connection error. Please try again!');
-                    newsletterBtn.disabled = false;
-                    newsletterBtn.innerText = 'JOIN LIST';
                 }
             });
         }
+
+        renderCalendar();
+        loadAvailability(viewYear, viewMonth);
     </script>
-</body>
-</html>
