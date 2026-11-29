@@ -14,6 +14,10 @@
     --accent-hover: #cccccc;
     --border: #222222;
     --transition: all 0.3s ease;
+
+    /* Form control sizing (keeps every field and N/A button even) */
+    --control-h: 52px;
+    --na-w: 64px;
 }
 
 html {
@@ -615,42 +619,64 @@ body {
     border-radius: 4px;
 }
 
+/* Inline error message (replaces alert popups) */
+.form-error {
+    display: none;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #ff6b6b;
+    background-color: rgba(255, 107, 107, 0.08);
+    border: 1px solid rgba(255, 107, 107, 0.4);
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+}
+
+/* ===== Even form controls ===== */
+
+/* Time row: [start] to [end] [N/A] */
 .time-range-wrap {
-    display: flex;
-    gap: 0.45rem;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr var(--na-w);
+    gap: 0.6rem;
+    align-items: center;
 }
 
 .time-range-wrap select {
-    flex: 1;
     min-width: 0;
 }
 
 .time-sep {
     display: flex;
     align-items: center;
+    justify-content: center;
     color: var(--text-muted);
     font-size: 0.85rem;
 }
 
+/* Location row: [input] [N/A] (N/A sits in the same right-hand column as the time row) */
 .input-na-wrap {
-    display: flex;
-    gap: 0.45rem;
+    display: grid;
+    grid-template-columns: 1fr var(--na-w);
+    gap: 0.6rem;
 }
 
 .input-na-wrap input {
-    flex: 1;
     min-width: 0;
 }
 
 .na-btn {
-    background-color: var(--bg-card);
+    height: var(--control-h);
+    width: var(--na-w);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-dark);
     color: var(--text-muted);
     border: 1px solid var(--border);
     border-radius: 4px;
-    padding: 0 0.75rem;
     font-family: inherit;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     cursor: pointer;
@@ -741,6 +767,26 @@ body {
     transition: var(--transition);
 }
 
+/* Same height + width for every single-line field and dropdown */
+.form-group input:not([type="checkbox"]),
+.form-select {
+    height: var(--control-h);
+    width: 100%;
+    min-width: 0;
+}
+
+/* Custom dropdown arrow so selects match the inputs */
+.form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 2.4rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+}
+
 .form-select option {
     background-color: var(--bg-card);
     color: var(--text-main);
@@ -767,6 +813,11 @@ body {
 
 .btn-submit:hover {
     background-color: var(--accent-hover);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .form-privacy-note {
@@ -1014,6 +1065,13 @@ body {
         grid-template-rows: 1fr;
     }
     .hero-tile:nth-child(n+2) { display: none; }
+}
+
+/* Small phones: stack the time selects, N/A goes full-width underneath */
+@media (max-width: 480px) {
+    .time-range-wrap { grid-template-columns: 1fr 1fr; }
+    .time-sep { display: none; }
+    .time-range-wrap .na-btn { grid-column: 1 / -1; width: 100%; }
 }
 
 /* ===== Scroll effect: sections slide over the pinned hero ===== */
