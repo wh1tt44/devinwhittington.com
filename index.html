@@ -196,9 +196,12 @@
                             </div>
                             <div class="form-group">
                                 <label for="event-location">Location / Venue *</label>
-                                <div class="input-na-wrap">
-                                    <input type="text" id="event-location" name="event_location" placeholder="Venue, City" required>
-                                    <button type="button" class="na-btn" data-na-target="event-location">N/A</button>
+                                <div class="location-autocomplete">
+                                    <div class="input-na-wrap">
+                                        <input type="text" id="event-location" name="event_location" placeholder="Search address or venue..." autocomplete="off" required>
+                                        <button type="button" class="na-btn" data-na-target="event-location">N/A</button>
+                                    </div>
+                                    <div id="location-suggestions" class="location-suggestions" style="display: none;"></div>
                                 </div>
                             </div>
                         </div>
@@ -427,6 +430,9 @@
         }
 
         // One-tap N/A buttons for Event Time & Location
+        const locationInput = document.getElementById('event-location');
+        const locationSuggestions = document.getElementById('location-suggestions');
+
         document.querySelectorAll('.na-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const targetInput = document.getElementById(btn.dataset.naTarget);
@@ -434,8 +440,76 @@
                     targetInput.value = 'N/A';
                     targetInput.focus();
                 }
+                if (btn.dataset.naTarget === 'event-location' && locationSuggestions) {
+                    locationSuggestions.style.display = 'none';
+                }
             });
         });
+
+        // Worldwide Address / Venue Autocomplete (Photon / OpenStreetMap)
+        let locationDebounce;
+        if (locationInput && locationSuggestions) {
+            locationInput.addEventListener('input', () => {
+                clearTimeout(locationDebounce);
+                const query = locationInput.value.trim();
+
+                if (query.length < 3 || query.toUpperCase() === 'N/A') {
+                    locationSuggestions.style.display = 'none';
+                    locationSuggestions.innerHTML = '';
+                    return;
+                }
+
+                locationDebounce = setTimeout(async () => {
+                    try {
+                        const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5&lat=41.5236&lon=-90.5776`);
+                        const data = await res.json();
+                        const features = data.features || [];
+
+                        if (!features.length) {
+                            locationSuggestions.style.display = 'none';
+                            return;
+                        }
+
+                        locationSuggestions.innerHTML = '';
+                        features.forEach(feat => {
+                            const p = feat.properties || {};
+                            const streetPart = [p.housenumber, p.street].filter(Boolean).join(' ');
+                            const primary = p.name && p.name !== streetPart ? p.name : streetPart;
+                            const parts = [
+                                primary,
+                                p.name && streetPart && p.name !== streetPart ? streetPart : '',
+                                p.city || p.town || p.village,
+                                p.state,
+                                p.country
+                            ].filter(Boolean);
+
+                            const label = [...new Set(parts)].join(', ');
+                            if (!label) return;
+
+                            const item = document.createElement('button');
+                            item.type = 'button';
+                            item.className = 'location-suggestion-item';
+                            item.textContent = label;
+                            item.addEventListener('click', () => {
+                                locationInput.value = label;
+                                locationSuggestions.style.display = 'none';
+                            });
+                            locationSuggestions.appendChild(item);
+                        });
+
+                        locationSuggestions.style.display = locationSuggestions.children.length ? 'block' : 'none';
+                    } catch (err) {
+                        locationSuggestions.style.display = 'none';
+                    }
+                }, 300);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.location-autocomplete')) {
+                    locationSuggestions.style.display = 'none';
+                }
+            });
+        }
 
         // ===== Google Calendar Availability Picker =====
         const calendarPicker = document.getElementById('calendar-picker');
