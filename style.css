@@ -16,7 +16,7 @@
     --transition: all 0.3s ease;
 
     /* Form control sizing (keeps every field and N/A button even) */
-    --control-h: 44px;
+    --control-h: 38px;
     --na-w: 64px;
 }
 
@@ -1212,7 +1212,7 @@ body {
 @media (min-width: 769px) {
     /* Right column holds one steady height; the left card simply matches it */
     .form-container {
-        min-height: 700px;
+        min-height: 640px;
     }
 
     .contact-form {
@@ -1225,4 +1225,27 @@ body {
         flex-direction: column;
         justify-content: center; /* calendar sits in the middle of the column */
     }
+}
+
+
+/* ===== Smaller text boxes ===== */
+.form-group input:not([type="checkbox"]),
+.form-select {
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 15px;
+}
+
+.form-group textarea {
+    padding: 0.55rem 0.9rem;
+    font-size: 15px;
+}
+
+.na-btn { font-size: 0.72rem; }
+
+/* keep 16px on phones so iOS doesn't zoom in when a box is tapped */
+@media (max-width: 768px) {
+    .form-group input:not([type="checkbox"]),
+    .form-select,
+    .form-group textarea { font-size: 16px; }
 }
