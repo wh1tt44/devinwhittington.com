@@ -16,7 +16,7 @@
     --transition: all 0.3s ease;
 
     /* Form control sizing (keeps every field and N/A button even) */
-    --control-h: 42px;
+    --control-h: 52px;
     --na-w: 64px;
 }
 
@@ -565,7 +565,7 @@ body {
     background-color: var(--bg-dark);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 0.6rem 0.9rem;
+    padding: 0.9rem 1rem;
 }
 
 .selected-date-bar strong {
@@ -618,7 +618,7 @@ body {
     color: #e5a93c;
     background-color: rgba(229, 169, 60, 0.08);
     border: 1px solid rgba(229, 169, 60, 0.35);
-    padding: 0.55rem 0.9rem;
+    padding: 0.75rem 1rem;
     border-radius: 4px;
 }
 
@@ -736,23 +736,23 @@ body {
 .contact-form {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 1.2rem;
 }
 
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.8rem;
+    gap: 1.2rem;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.4rem;
 }
 
 .form-group label {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: var(--text-main);
     font-weight: 500;
 }
@@ -762,7 +762,7 @@ body {
 .form-select {
     background-color: var(--bg-dark);
     border: 1px solid var(--border);
-    padding: 0 0.85rem;
+    padding: 0.9rem;
     border-radius: 4px;
     color: var(--text-main);
     font-family: inherit;
@@ -791,8 +791,6 @@ body {
 }
 
 .form-group textarea {
-    padding: 0.7rem 0.85rem;
-    min-height: 64px;
     resize: vertical;
 }
 
@@ -813,9 +811,9 @@ body {
     background-color: var(--text-main);
     color: var(--bg-dark);
     width: 100%;
-    padding: 0.85rem;
+    padding: 1rem;
     font-weight: 700;
-    margin-top: 0.2rem;
+    margin-top: 0.5rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -833,7 +831,7 @@ body {
     font-size: 0.75rem;
     color: var(--text-muted);
     text-align: center;
-    margin-top: 0;
+    margin-top: 0.4rem;
 }
 
 /* Footer Bottom Grid Layout */
@@ -1176,64 +1174,7 @@ body {
 }
 
 
-/* ===== Compact booking form (height matches the Direct Contact card) ===== */
-/* Labels stay in the page for screen readers; placeholders do the visible work */
-.contact-form .form-group > label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-.contact-form {
-    flex: 1;
-    gap: 0.65rem;
-    justify-content: space-between; /* spreads evenly if the card is taller */
-}
-
-.contact-form .form-group { gap: 0; }
-
-.selected-date-bar { padding: 0.5rem 0.9rem; }
-
-.selected-date-bar > div {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-}
-
-.selected-date-bar strong {
-    margin-top: 0;
-    display: inline;
-}
-
-.form-group textarea {
-    min-height: 42px;
-    height: 42px;
-    padding: 0.6rem 0.85rem;
-    resize: vertical;
-}
-
-.btn-submit { margin-top: 0; padding: 0.75rem; }
-.form-privacy-note { margin: 0; }
-
-
 /* ===== Even columns: form + thank-you card both match the Direct Contact card ===== */
-.contact-form {
-    background-color: #000000;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.5rem;
-}
-
-.contact-form .selected-date-bar {
-    background-color: var(--bg-card);
-}
-
 /* Direct Contact text: a little more breathing room */
 .info-intro { line-height: 1.8; }
 .info-item strong { margin-bottom: 0.3rem; }
@@ -1271,6 +1212,5 @@ body {
 }
 
 @media (max-width: 768px) {
-    .contact-form { padding: 1.25rem; }
     #thank-you-card { padding: 2.5rem 1.5rem; }
 }
