@@ -16,7 +16,7 @@
     --transition: all 0.3s ease;
 
     /* Form control sizing (keeps every field and N/A button even) */
-    --control-h: 44px;
+    --control-h: 42px;
     --na-w: 64px;
 }
 
@@ -332,14 +332,14 @@ body {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
     gap: 3rem;
-    margin-bottom: 5rem;
-    align-items: stretch;
+    margin-bottom: 4rem;
+    align-items: start;
 }
 
 .contact-info-card {
     background-color: var(--bg-dark);
     border: 1px solid var(--border);
-    padding: 2.5rem;
+    padding: 2rem;
     border-radius: 8px;
     display: flex;
     flex-direction: column;
@@ -354,7 +354,7 @@ body {
 .info-intro {
     color: var(--text-muted);
     font-size: 0.95rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.4rem;
 }
 
 .info-items {
@@ -1140,60 +1140,9 @@ body {
 
 /* ===== Direct Contact: bottom section ===== */
 .info-bottom {
-    margin-top: auto;
-    padding-top: 1.6rem;
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
     border-top: 1px solid var(--border);
-}
-
-.info-bottom h4 {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-}
-
-.next-steps {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    margin-bottom: 1.4rem;
-}
-
-.next-steps li {
-    display: flex;
-    gap: 0.85rem;
-    align-items: flex-start;
-}
-
-.step-num {
-    flex: 0 0 26px;
-    width: 26px;
-    height: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--bg-dark);
-    background-color: var(--text-main);
-    border-radius: 50%;
-    margin-top: 2px;
-}
-
-.next-steps strong {
-    display: block;
-    font-size: 0.88rem;
-    color: var(--text-main);
-}
-
-.next-steps p {
-    margin: 0;
-    font-size: 0.8rem;
-    line-height: 1.45;
-    color: var(--text-muted);
 }
 
 .info-socials {
