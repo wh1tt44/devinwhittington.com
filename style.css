@@ -16,7 +16,7 @@
     --transition: all 0.3s ease;
 
     /* Form control sizing (keeps every field and N/A button even) */
-    --control-h: 52px;
+    --control-h: 40px;
     --na-w: 64px;
 }
 
