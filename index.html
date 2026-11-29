@@ -62,6 +62,7 @@
         <div class="glitch-bars" id="glitch-bars" aria-hidden="true"></div>
         <div class="container about-grid">
             <div class="about-img-wrapper">
+                <!-- NOTE: change "pic" to your real filename, e.g. pic.jpg -->
                 <img src="pic" alt="Devin Whittington" class="about-photo">
             </div>
             <div class="about-text">
@@ -243,6 +244,9 @@
                             <textarea id="message" name="message" rows="4" placeholder="Tell us about your event or vision... (optional)"></textarea>
                         </div>
 
+                        <!-- Inline error message (replaces alert popups) -->
+                        <p id="form-error" class="form-error" role="alert"></p>
+
                         <button type="submit" id="submit-btn" class="btn btn-submit">Request Date</button>
                         <p class="form-privacy-note">🔒 Your information is private and never shared.</p>
                     </form>
@@ -333,6 +337,8 @@
     <!-- Site Scripts -->
     <script>
         const CALENDAR_API_URL = 'https://script.google.com/macros/s/AKfycbx2a1jhFZWQKyKznfmZV_w_SCSe88QImk-AdjkCvAi2uhxKqw0ejCnpqzr1GRG80Sxn/exec';
+        const CONTACT_EMAIL = 'd.whittington.work@gmail.com';
+        const CONTACT_PHONE = '(563) 279-0966';
 
         // Mobile Navigation Toggle
         const menuToggle = document.getElementById('menu-toggle');
@@ -580,6 +586,7 @@
         const waitlistWarning = document.getElementById('waitlist-warning');
         const changeDateBtn = document.getElementById('change-date-btn');
         const submitBtn = document.getElementById('submit-btn');
+        const formError = document.getElementById('form-error');
 
         const thankYouCard = document.getElementById('thank-you-card');
         const thankYouBadge = document.getElementById('thank-you-badge');
@@ -596,6 +603,19 @@
             'January', 'February', 'March', 'April', 'May', 'June',
             'July', 'August', 'September', 'October', 'November', 'December'
         ];
+
+        function showFormError(msg) {
+            if (!formError) return;
+            formError.textContent = msg;
+            formError.style.display = 'block';
+            formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function clearFormError() {
+            if (!formError) return;
+            formError.textContent = '';
+            formError.style.display = 'none';
+        }
 
         // Populate Month & Year dropdowns (current year through +3 years)
         if (calMonthSelect && calYearSelect) {
@@ -630,6 +650,8 @@
             calDaysGrid.innerHTML = '';
 
             let dayStatuses = {};
+            let syncFailed = false;
+
             if (CALENDAR_API_URL && !CALENDAR_API_URL.includes('PASTE_YOUR')) {
                 calStatusNote.textContent = 'Checking calendar availability...';
                 try {
@@ -637,10 +659,14 @@
                     const data = await res.json();
                     if (data.status === 'ok' && data.days) {
                         dayStatuses = data.days;
+                        calStatusNote.textContent = 'Select an available or pending date to continue.';
+                    } else {
+                        throw new Error(data.message || 'Unexpected calendar response');
                     }
-                    calStatusNote.textContent = 'Select an available or pending date to continue.';
                 } catch (err) {
-                    calStatusNote.textContent = 'Could not sync calendar right now—all future dates shown open.';
+                    console.error('Calendar sync failed:', err);
+                    syncFailed = true;
+                    calStatusNote.textContent = `Couldn't sync the calendar, so availability may be out of date. You can also email ${CONTACT_EMAIL} or text ${CONTACT_PHONE}.`;
                 }
             } else {
                 calStatusNote.textContent = 'Select a date to open the booking form.';
@@ -685,11 +711,14 @@
 
                 calDaysGrid.appendChild(btn);
             }
+
+            return !syncFailed;
         }
 
         function openBookingForm(dateKey, dateObj, status) {
             selectedDateStatus = status;
             eventDateInput.value = dateKey;
+            clearFormError();
 
             const formatted = dateObj.toLocaleDateString('en-US', {
                 weekday: 'short',
@@ -718,6 +747,7 @@
 
         if (changeDateBtn) {
             changeDateBtn.addEventListener('click', () => {
+                clearFormError();
                 contactForm.style.display = 'none';
                 calendarPicker.style.display = 'block';
             });
@@ -747,11 +777,35 @@
 
         loadCalendarMonth(viewYear, viewMonth);
 
+        // Convert "7:30 PM" -> minutes since midnight (null for N/A or empty)
+        function timeToMinutes(t) {
+            const m = /^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(t || '');
+            if (!m) return null;
+            let h = parseInt(m[1], 10) % 12;
+            if (m[3] === 'PM') h += 12;
+            return h * 60 + parseInt(m[2], 10);
+        }
+
         // Contact Form Submission (Google Calendar + Direct Email via Apps Script)
         if (contactForm) {
-            contactForm.addEventListener('submit', async function(e) {
+            contactForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
+                clearFormError();
                 syncEventTime();
+
+                // End time must be after start time
+                const startMins = timeToMinutes(startTimeSelect.value);
+                const endMins = timeToMinutes(endTimeSelect.value);
+                if (startMins !== null && endMins !== null && endMins <= startMins) {
+                    showFormError('Please choose an end time that is after the start time.');
+                    return;
+                }
+
+                const resetBtn = () => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = selectedDateStatus === 'pending' ? 'Join Waitlist' : 'Request Date';
+                };
+
                 submitBtn.disabled = true;
                 submitBtn.innerText = 'SENDING...';
 
@@ -789,14 +843,24 @@
                             message: calendarMessage
                         })
                     });
-                    const calResult = await calRes.json();
+
+                    // Read as text first so a non-JSON (HTML error page) response can be diagnosed
+                    const raw = await calRes.text();
+                    let calResult;
+                    try {
+                        calResult = JSON.parse(raw);
+                    } catch (parseErr) {
+                        console.error('Booking endpoint returned non-JSON:', raw.slice(0, 500));
+                        throw new Error('bad-response');
+                    }
 
                     if (calResult.status === 'error') {
-                        alert(calResult.message || 'That date is no longer available.');
+                        // Date was taken (or the server rejected the request): return to the calendar
                         contactForm.style.display = 'none';
                         calendarPicker.style.display = 'block';
-                        loadCalendarMonth(viewYear, viewMonth);
-                        submitBtn.disabled = false;
+                        await loadCalendarMonth(viewYear, viewMonth);
+                        calStatusNote.textContent = calResult.message || 'That date is no longer available. Please pick another.';
+                        resetBtn();
                         return;
                     }
 
@@ -812,9 +876,13 @@
                     contactForm.style.display = 'none';
                     thankYouCard.style.display = 'flex';
                 } catch (error) {
-                    alert('Connection error. Please try again!');
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = selectedDateStatus === 'pending' ? 'Join Waitlist' : 'Request Date';
+                    console.error('Booking submit failed:', error);
+                    if (error.message === 'bad-response') {
+                        showFormError(`Our booking system had a hiccup and your request may not have gone through. Please email ${CONTACT_EMAIL} or text ${CONTACT_PHONE} and we'll lock in your date.`);
+                    } else {
+                        showFormError(`We couldn't reach the booking system. Check your connection and try again, or email ${CONTACT_EMAIL} or text ${CONTACT_PHONE}.`);
+                    }
+                    resetBtn();
                 }
             });
         }
@@ -825,7 +893,7 @@
         const newsletterThankYou = document.getElementById('newsletter-thank-you');
 
         if (newsletterForm) {
-            newsletterForm.addEventListener('submit', async function(e) {
+            newsletterForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
                 newsletterBtn.disabled = true;
                 newsletterBtn.innerText = 'JOINING...';
