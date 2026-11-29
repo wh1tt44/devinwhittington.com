@@ -117,15 +117,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Pinned to the bottom of the card -->
-                    <div class="info-bottom">
-                        <div class="info-socials">
-                            <a href="https://www.instagram.com/devovisuals" target="_blank" rel="noopener">Instagram</a>
-                            <a href="https://www.facebook.com/devovisuals" target="_blank" rel="noopener">Facebook</a>
-                            <a href="https://youtube.com/@devovisuals" target="_blank" rel="noopener">YouTube</a>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Calendar + Booking Form Container -->
@@ -176,22 +167,22 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="firstname">First name *</label>
-                                <input type="text" id="firstname" name="first_name" placeholder="First name" required>
+                                <input type="text" id="firstname" name="first_name" placeholder="First name *" required>
                             </div>
                             <div class="form-group">
                                 <label for="lastname">Last name *</label>
-                                <input type="text" id="lastname" name="last_name" placeholder="Last name" required>
+                                <input type="text" id="lastname" name="last_name" placeholder="Last name *" required>
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="email">Email address *</label>
-                                <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                                <input type="email" id="email" name="email" placeholder="Email address *" required>
                             </div>
                             <div class="form-group">
                                 <label for="phone">Phone number</label>
-                                <input type="tel" id="phone" name="phone" placeholder="555-000-0000" maxlength="12" inputmode="numeric">
+                                <input type="tel" id="phone" name="phone" placeholder="Phone (555-000-0000)" maxlength="12" inputmode="numeric">
                             </div>
                         </div>
 
@@ -199,12 +190,12 @@
                             <label for="event-start-time">Event Time(s) *</label>
                             <div class="time-range-wrap">
                                 <select id="event-start-time" class="form-select" aria-label="Start Time" required>
-                                    <option value="" disabled selected>Start time...</option>
+                                    <option value="" disabled selected>Event start time *</option>
                                     <option value="N/A">N/A</option>
                                 </select>
                                 <span class="time-sep">to</span>
                                 <select id="event-end-time" class="form-select" aria-label="End Time" required>
-                                    <option value="" disabled selected>End time...</option>
+                                    <option value="" disabled selected>End time *</option>
                                     <option value="N/A">N/A</option>
                                 </select>
                                 <button type="button" id="time-na-btn" class="na-btn">N/A</button>
@@ -215,7 +206,7 @@
                             <label for="event-location">Location / Venue *</label>
                             <div class="location-autocomplete">
                                 <div class="input-na-wrap">
-                                    <input type="text" id="event-location" name="event_location" placeholder="Search address or venue..." autocomplete="off" required>
+                                    <input type="text" id="event-location" name="event_location" placeholder="Location / Venue * (search address)" autocomplete="off" required>
                                     <button type="button" class="na-btn" data-na-target="event-location">N/A</button>
                                 </div>
                                 <div id="location-suggestions" class="location-suggestions" style="display: none;"></div>
@@ -226,7 +217,7 @@
                             <div class="form-group">
                                 <label for="project-type">Project Type</label>
                                 <select id="project-type" name="project_type" class="form-select">
-                                    <option value="" disabled selected>Select service focus...</option>
+                                    <option value="" disabled selected>Project type</option>
                                     <option value="wedding">Wedding Videography / Photography</option>
                                     <option value="engagement">Engagement / Proposal Session</option>
                                     <option value="event">Special Event Coverage</option>
@@ -237,7 +228,7 @@
                             <div class="form-group">
                                 <label for="referral-source">How did you hear about us?</label>
                                 <select id="referral-source" name="referral_source" class="form-select">
-                                    <option value="" disabled selected>Select one...</option>
+                                    <option value="" disabled selected>How did you hear about us?</option>
                                     <option value="Instagram">Instagram</option>
                                     <option value="Facebook">Facebook</option>
                                     <option value="YouTube">YouTube</option>
@@ -250,7 +241,7 @@
 
                         <div class="form-group">
                             <label for="message">Message / Event Details</label>
-                            <textarea id="message" name="message" rows="2" placeholder="Tell us about your event or vision... (optional)"></textarea>
+                            <textarea id="message" name="message" rows="1" placeholder="Message / event details (optional)"></textarea>
                         </div>
 
                         <!-- Inline error message (replaces alert popups) -->
