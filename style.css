@@ -386,11 +386,213 @@ body {
     color: var(--text-main);
 }
 
-/* Contact Form */
+/* Contact Form & Calendar Picker */
 .form-container {
-    scroll-margin-top: 90px; /* keeps the fixed header from covering the form when Book Now is clicked */
+    scroll-margin-top: 90px;
     display: flex;
     flex-direction: column;
+}
+
+.calendar-card {
+    flex: 1;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.calendar-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.cal-nav-btn {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.cal-nav-btn:hover {
+    border-color: var(--text-main);
+}
+
+.calendar-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.available { background-color: #ffffff; }
+.legend-dot.pending { background-color: #e5a93c; }
+.legend-dot.booked { background-color: #333333; }
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.45rem;
+}
+
+.calendar-weekdays {
+    margin-bottom: 0.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.cal-day {
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cal-day.empty {
+    border: none;
+    background: transparent;
+    cursor: default;
+}
+
+.cal-day.available:hover {
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+    border-color: var(--text-main);
+}
+
+.cal-day.pending {
+    border-color: #e5a93c;
+    color: #e5a93c;
+}
+
+.cal-day.pending:hover {
+    background-color: #e5a93c;
+    color: var(--bg-dark);
+}
+
+.cal-day.booked,
+.cal-day.past {
+    background-color: #050505;
+    border-color: #161616;
+    color: #3a3a3a;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.cal-status-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 1.2rem;
+}
+
+.selected-date-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+}
+
+.selected-date-bar strong {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.selected-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+}
+
+.selected-badge.available {
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+}
+
+.selected-badge.pending {
+    background-color: #e5a93c;
+    color: var(--bg-dark);
+}
+
+.change-date-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.45rem 0.85rem;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.change-date-btn:hover {
+    color: var(--text-main);
+    border-color: var(--text-main);
+}
+
+.waitlist-note {
+    font-size: 0.85rem;
+    color: #e5a93c;
+    background-color: rgba(229, 169, 60, 0.08);
+    border: 1px solid rgba(229, 169, 60, 0.35);
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
 }
 
 .contact-form {
@@ -693,6 +895,8 @@ body {
     .nav-links.active { display: flex; }
     .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
     .form-row { grid-template-columns: 1fr; }
+    .calendar-card { padding: 1.25rem; }
+    .cal-day { font-size: 0.82rem; }
 
     /* On phones, show one photo instead of the 3x3 grid */
     .hero-grid {
