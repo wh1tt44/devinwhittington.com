@@ -1,4 +1,4 @@
-/* CSS Reset & Variables */
+/* CSS Reset & Fixes */
 * {
     margin: 0;
     padding: 0;
@@ -14,6 +14,8 @@
     --accent-hover: #cccccc;
     --border: #222222;
     --transition: all 0.3s ease;
+
+    /* Form control sizing (keeps every field and N/A button even) */
     --control-h: 38px;
     --na-w: 64px;
 }
@@ -28,7 +30,7 @@ body {
     background-color: var(--bg-dark);
     color: var(--text-main);
     line-height: 1.6;
-    overflow-x: clip;
+    overflow-x: hidden;
 }
 
 .container {
@@ -44,6 +46,8 @@ body {
     left: 0;
     width: 100%;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+    backdrop-filter: none;
+    border-bottom: none;
     z-index: 1000;
     padding: 1.2rem 0;
 }
@@ -140,15 +144,7 @@ body {
     overflow: hidden;
 }
 
-@media (min-height: 600px) {
-    .hero {
-        position: sticky;
-        top: 0;
-        z-index: 0;
-    }
-}
-
-/* 3x3 grid of 9 different photos behind the hero text (desktop) */
+/* 3x3 grid of 9 different photos behind the hero text */
 .hero-grid {
     position: absolute;
     inset: 0;
@@ -165,27 +161,22 @@ body {
     filter: grayscale(100%);
 }
 
-/* Mobile loads only tile 1 to save bandwidth */
-.hero-tile:nth-child(1) {
-    background-image: url('4.jpg');
-}
+.hero-tile:nth-child(1) { background-image: url('4.jpg'); }
+.hero-tile:nth-child(2) { background-image: url('2.jpg'); }
+.hero-tile:nth-child(3) { background-image: url('3.jpg'); }
+.hero-tile:nth-child(4) { background-image: url('5.jpg'); }
+.hero-tile:nth-child(5) { background-image: url('6.jpg'); }
+.hero-tile:nth-child(6) { background-image: url('7.jpg'); }
+.hero-tile:nth-child(7) { background-image: url('8.jpg'); }
+.hero-tile:nth-child(8) { background-image: url('9.jpg'); }
+.hero-tile:nth-child(9) { background-image: url('10.jpg'); }
 
-@media (min-width: 769px) {
-    .hero-tile:nth-child(2) { background-image: url('2.jpg'); }
-    .hero-tile:nth-child(3) { background-image: url('3.jpg'); }
-    .hero-tile:nth-child(4) { background-image: url('5.jpg'); }
-    .hero-tile:nth-child(5) { background-image: url('6.jpg'); }
-    .hero-tile:nth-child(6) { background-image: url('7.jpg'); }
-    .hero-tile:nth-child(7) { background-image: url('8.jpg'); }
-    .hero-tile:nth-child(8) { background-image: url('9.jpg'); }
-    .hero-tile:nth-child(9) { background-image: url('10.jpg'); }
-}
-
+/* Dark overlay so the text stays readable */
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.85));
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85));
     z-index: 1;
 }
 
@@ -200,10 +191,14 @@ body {
     text-transform: uppercase;
     font-size: 0.85rem;
     letter-spacing: 0.2em;
-    color: #cccccc;
+    color: var(--text-muted);
     font-weight: 600;
     margin-bottom: 1rem;
     display: block;
+}
+
+.hero .sub-heading {
+    color: #cccccc;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
 
@@ -267,32 +262,10 @@ body {
     border-color: var(--text-main);
 }
 
-/* About Section */
+/* About Section Photo Styling */
 .about-section {
-    position: relative;
-    z-index: 1;
     padding: 5rem 0;
     background-color: var(--bg-dark);
-}
-
-/* Glitch bars on the seam between the hero and About */
-.glitch-bars {
-    position: absolute;
-    top: -16px;
-    left: 0;
-    width: 100%;
-    height: 16px;
-    background: #000000;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.glitch-bars span {
-    position: absolute;
-    left: 0;
-    height: 10px;
-    background: #ffffff;
-    will-change: transform;
 }
 
 .about-grid {
@@ -330,15 +303,6 @@ body {
     font-size: 0.95rem;
 }
 
-/* Contact & Booking Section */
-.contact-section {
-    position: relative;
-    z-index: 1;
-    padding: 5rem 0;
-    background-color: var(--bg-card);
-    border-top: 1px solid var(--border);
-}
-
 .section-header {
     text-align: center;
     margin-bottom: 3rem;
@@ -357,10 +321,18 @@ body {
     font-size: 0.95rem;
 }
 
+/* Contact & Footer Section */
+.site-footer {
+    padding: 5rem 0 3rem 0;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border);
+}
+
 .contact-wrapper {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
     gap: 3rem;
+    margin-bottom: 5rem;
     align-items: stretch;
 }
 
@@ -407,8 +379,7 @@ body {
     margin-bottom: 0.2rem;
 }
 
-.info-item p,
-.info-item a {
+.info-item p, .info-item a {
     font-size: 0.9rem;
     color: var(--text-muted);
     text-decoration: none;
@@ -530,7 +501,7 @@ body {
 }
 
 .cal-day {
-    height: 46px;
+    aspect-ratio: 1 / 1;
     border-radius: 6px;
     border: 1px solid var(--border);
     background-color: var(--bg-card);
@@ -648,7 +619,7 @@ body {
     border-radius: 4px;
 }
 
-/* Inline error message */
+/* Inline error message (replaces alert popups) */
 .form-error {
     display: none;
     font-size: 0.88rem;
@@ -660,7 +631,9 @@ body {
     border-radius: 4px;
 }
 
-/* Even form controls */
+/* ===== Even form controls ===== */
+
+/* Time row: [start] to [end] [N/A] */
 .time-range-wrap {
     display: grid;
     grid-template-columns: 1fr auto 1fr var(--na-w);
@@ -680,6 +653,7 @@ body {
     font-size: 0.85rem;
 }
 
+/* Location row: [input] [N/A] (N/A sits in the same right-hand column as the time row) */
 .input-na-wrap {
     display: grid;
     grid-template-columns: 1fr var(--na-w);
@@ -702,7 +676,7 @@ body {
     border: 1px solid var(--border);
     border-radius: 4px;
     font-family: inherit;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     cursor: pointer;
@@ -785,14 +759,15 @@ body {
 .form-select {
     background-color: var(--bg-dark);
     border: 1px solid var(--border);
-    padding: 0 0.9rem;
+    padding: 0.9rem;
     border-radius: 4px;
     color: var(--text-main);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     transition: var(--transition);
 }
 
+/* Same height + width for every single-line field and dropdown */
 .form-group input:not([type="checkbox"]),
 .form-select {
     height: var(--control-h);
@@ -800,6 +775,7 @@ body {
     min-width: 0;
 }
 
+/* Custom dropdown arrow so selects match the inputs */
 .form-select {
     appearance: none;
     -webkit-appearance: none;
@@ -812,7 +788,6 @@ body {
 }
 
 .form-group textarea {
-    padding: 0.55rem 0.9rem;
     resize: vertical;
 }
 
@@ -856,107 +831,13 @@ body {
     margin-top: 0.4rem;
 }
 
-/* Thank You Card & Bell */
-.thank-you-card {
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--bg-dark);
-    border: 1px solid var(--border);
-    padding: 3.5rem 2.5rem;
-    border-radius: 8px;
-    text-align: center;
-    animation: fadeIn 0.4s ease-in-out;
-}
-
-.thank-you-bell {
-    position: relative;
-    display: inline-flex;
-    color: var(--text-main);
-    margin-bottom: 1.6rem;
-}
-
-.thank-you-bell svg {
-    transform-origin: 50% 12%;
-    animation: bellRing 1.4s ease-in-out 0.3s 2;
-}
-
-.bell-dot {
-    position: absolute;
-    top: 2px;
-    right: 3px;
-    width: 11px;
-    height: 11px;
-    background-color: #e5a93c;
-    border: 2px solid var(--bg-dark);
-    border-radius: 50%;
-    animation: bellPop 0.4s ease-out 0.3s both;
-}
-
-.thank-you-badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: var(--bg-dark);
-    background-color: var(--text-main);
-    padding: 0.3rem 0.9rem;
-    border-radius: 3px;
-    margin-bottom: 1.8rem;
-}
-
-.thank-you-card h3 {
-    font-size: 2rem;
-    color: var(--text-main);
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    margin-bottom: 1.3rem;
-    font-weight: 700;
-}
-
-.thank-you-card p {
-    color: var(--text-muted);
-    font-size: 1rem;
-    line-height: 1.65;
-    max-width: 420px;
-    margin: 0 auto;
-}
-
-/* Newsletter Thank-You Variant */
-.newsletter-thanks {
-    background-color: #161616;
-    border-color: #2c2c2c;
-    padding: 1.15rem 1rem;
-}
-
-.newsletter-thanks .thank-you-badge {
-    margin-bottom: 0.55rem;
-}
-
-.newsletter-thanks h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.35rem;
-}
-
-.newsletter-thanks p {
-    font-size: 0.82rem;
-    line-height: 1.45;
-}
-
-/* Site Footer */
-.site-footer {
-    position: relative;
-    z-index: 1;
-    padding: 3rem 0;
-    background-color: var(--bg-card);
-    border-top: 1px solid var(--border);
-}
-
+/* Footer Bottom Grid Layout */
 .footer-bottom-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 2rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
 }
 
 @media (min-width: 992px) {
@@ -1076,3 +957,309 @@ body {
     border-radius: 4px;
     color: var(--text-main);
     font-size: 0.88rem;
+    transition: var(--transition);
+}
+
+.input-with-button input:focus {
+    outline: none;
+    border-color: var(--text-main);
+}
+
+.input-with-button .btn-sub {
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+    border: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.input-with-button .btn-sub:hover {
+    background-color: var(--accent-hover);
+}
+
+.privacy-consent span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* Thank You Card */
+.thank-you-card {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    padding: 3.5rem 2rem;
+    border-radius: 8px;
+    text-align: center;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.thank-you-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--bg-dark);
+    background-color: var(--text-main);
+    padding: 0.25rem 0.75rem;
+    border-radius: 3px;
+    margin-bottom: 1.2rem;
+}
+
+.thank-you-card h3 {
+    font-size: 1.8rem;
+    color: var(--text-main);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+}
+
+.thank-you-card p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.copyright {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 3rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-dark);
+        flex-direction: column;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border);
+    }
+    .nav-links.active { display: flex; }
+    .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .calendar-card { padding: 1.25rem; }
+    .cal-day { font-size: 0.82rem; }
+    .cal-select { font-size: 0.8rem; padding: 0.35rem 0.5rem; }
+
+    /* On phones, show one photo instead of the 3x3 grid */
+    .hero-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+    }
+    .hero-tile:nth-child(n+2) { display: none; }
+}
+
+/* Small phones: stack the time selects, N/A goes full-width underneath */
+@media (max-width: 480px) {
+    .time-range-wrap { grid-template-columns: 1fr 1fr; }
+    .time-sep { display: none; }
+    .time-range-wrap .na-btn { grid-column: 1 / -1; width: 100%; }
+}
+
+/* ===== Scroll effect: sections slide over the pinned hero ===== */
+/* "clip" (not "hidden") keeps position: sticky working on phones */
+body {
+    overflow-x: clip;
+}
+
+.hero {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+}
+
+.about-section,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Glitch bars on the seam between the hero and About */
+.glitch-bars {
+    position: absolute;
+    top: -16px;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    background: #000;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.glitch-bars span {
+    position: absolute;
+    left: 0;
+    height: 10px;
+    background: #fff;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glitch-bars { display: none; }
+}
+
+
+@media (max-width: 768px) {
+    .contact-info-card { padding: 1.5rem; }
+}
+
+/* ===== Thank-you bell ===== */
+.thank-you-bell {
+    position: relative;
+    display: inline-flex;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.thank-you-bell svg {
+    transform-origin: 50% 12%;
+    animation: bellRing 1.4s ease-in-out 0.3s 2;
+}
+
+.bell-dot {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    width: 11px;
+    height: 11px;
+    background-color: #e5a93c;
+    border: 2px solid var(--bg-dark);
+    border-radius: 50%;
+    animation: bellPop 0.4s ease-out 0.3s both;
+}
+
+@keyframes bellRing {
+    0%, 100% { transform: rotate(0); }
+    10% { transform: rotate(16deg); }
+    20% { transform: rotate(-14deg); }
+    30% { transform: rotate(11deg); }
+    40% { transform: rotate(-9deg); }
+    50% { transform: rotate(6deg); }
+    60% { transform: rotate(-3deg); }
+    70% { transform: rotate(0); }
+}
+
+@keyframes bellPop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thank-you-bell svg, .bell-dot { animation: none; }
+}
+
+
+/* ===== Even columns: form + thank-you card both match the Direct Contact card ===== */
+/* Thank-you card (after sending): fills the same height, text spaced out */
+#thank-you-card {
+    flex: 1;
+    padding: 3.5rem 2.5rem;
+    border-radius: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+#thank-you-card .thank-you-bell { margin-bottom: 1.6rem; }
+
+#thank-you-card .thank-you-badge {
+    letter-spacing: 0.2em;
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 1.8rem;
+}
+
+#thank-you-card h3 {
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-bottom: 1.3rem;
+}
+
+#thank-you-card p {
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    #thank-you-card { padding: 2.5rem 1.5rem; }
+}
+
+
+/* ===== Fixed height: calendar, form and thank-you all share one size ===== */
+@media (min-width: 769px) {
+    /* Right column holds one steady height; the left card simply matches it */
+    .form-container {
+        min-height: 540px;
+    }
+
+    .contact-form {
+        flex: 1;
+        justify-content: space-between; /* spare room is spread evenly */
+    }
+
+    .calendar-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* calendar sits in the middle of the column */
+    }
+}
+
+
+/* ===== Smaller text boxes ===== */
+.form-group input:not([type="checkbox"]),
+.form-select {
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 15px;
+}
+
+.form-group textarea {
+    padding: 0.55rem 0.9rem;
+    font-size: 15px;
+}
+
+.na-btn { font-size: 0.72rem; }
+
+/* keep 16px on phones so iOS doesn't zoom in when a box is tapped */
+@media (max-width: 768px) {
+    .form-group input:not([type="checkbox"]),
+    .form-select,
+    .form-group textarea { font-size: 16px; }
+}
+
+
+/* ===== Left card: natural height, centered beside the right column ===== */
+@media (min-width: 769px) {
+    .contact-info-card {
+        align-self: center;
+    }
+}
+
+/* Shorter calendar squares so the right column isn't so tall */
+.cal-day {
+    aspect-ratio: auto;
+    height: 46px;
+}
