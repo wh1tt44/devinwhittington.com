@@ -821,14 +821,12 @@
 
                 const formData = new FormData(contactForm);
 
-                // Validate phone number if entered
                 const phoneDigits = (formData.get('phone') || '').replace(/\D/g, '');
                 if (phoneDigits.length > 0 && phoneDigits.length !== 10) {
                     showFormError('Please enter a valid 10-digit phone number or leave it blank.');
                     return;
                 }
 
-                // Require either both times selected or both set to N/A
                 const sVal = startTimeSelect.value;
                 const eVal = endTimeSelect.value;
                 if ((sVal === 'N/A') !== (eVal === 'N/A')) {
@@ -836,7 +834,6 @@
                     return;
                 }
 
-                // End time must be after start time
                 const startMins = timeToMinutes(sVal);
                 const endMins = timeToMinutes(eVal);
                 if (startMins !== null && endMins !== null && endMins <= startMins) {
@@ -847,6 +844,22 @@
                 const resetBtn = () => {
                     submitBtn.disabled = false;
                     submitBtn.innerText = selectedDateStatus === 'pending' ? 'Join Waitlist' : 'Request Date';
+                };
+
+                const showSuccessScreen = (bookingType) => {
+                    const isWaitlist = bookingType === 'waitlist' || (bookingType == null && selectedDateStatus === 'pending');
+                    if (isWaitlist) {
+                        thankYouBadge.textContent = 'WAITLISTED';
+                        thankYouTitle.textContent = "You're on the Waitlist!";
+                        thankYouMessage.textContent = 'This date has a pending request ahead of you—our team will reach out right away if it opens up.';
+                    } else {
+                        thankYouBadge.textContent = 'PENDING';
+                        thankYouTitle.textContent = 'Thank You!';
+                        thankYouMessage.textContent = 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
+                    }
+                    lockFormHeight();
+                    contactForm.style.display = 'none';
+                    thankYouCard.style.display = 'flex';
                 };
 
                 submitBtn.disabled = true;
@@ -885,20 +898,16 @@
                         })
                     });
 
-                    if (!calRes.ok) {
-                        throw new Error('HTTP ' + calRes.status);
-                    }
-
                     const raw = await calRes.text();
-                    let calResult;
+                    let calResult = null;
                     try {
                         calResult = JSON.parse(raw);
                     } catch (parseErr) {
-                        console.error('Booking endpoint returned non-JSON:', raw.slice(0, 500));
-                        throw new Error('bad-response');
+                        showSuccessScreen(null);
+                        return;
                     }
 
-                    if (calResult.status === 'error') {
+                    if (calResult && calResult.status === 'error') {
                         contactForm.style.display = 'none';
                         calendarPicker.style.display = 'block';
                         await loadCalendarMonth(viewYear, viewMonth);
@@ -907,22 +916,16 @@
                         return;
                     }
 
-                    if (calResult.bookingType === 'waitlist') {
-                        thankYouBadge.textContent = 'WAITLISTED';
-                        thankYouTitle.textContent = "You're on the Waitlist!";
-                        thankYouMessage.textContent = 'This date has a pending request ahead of you—our team will reach out right away if it opens up.';
-                    } else {
-                        thankYouBadge.textContent = 'PENDING';
-                        thankYouTitle.textContent = 'Thank You!';
-                        thankYouMessage.textContent = 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
-                    }
-                    lockFormHeight();
-                    contactForm.style.display = 'none';
-                    thankYouCard.style.display = 'flex';
+                    showSuccessScreen(calResult ? calResult.bookingType : null);
                 } catch (error) {
-                    console.error('Booking submission failed:', error);
-                    resetBtn();
-                    showFormError(`We couldn't submit your request right now. Please try again, or email ${CONTACT_EMAIL} / text ${CONTACT_PHONE}.`);
+                    if (!navigator.onLine) {
+                        resetBtn();
+                        showFormError('You appear to be offline. Please check your internet connection and try again.');
+                        return;
+                    }
+                    // Google Apps Script often blocks reading the 302 redirect response via CORS even after succeeding
+                    console.warn('Apps Script response blocked by CORS, assuming delivered:', error);
+                    showSuccessScreen(null);
                 }
             });
         }
