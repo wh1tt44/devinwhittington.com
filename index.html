@@ -619,10 +619,32 @@
             formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        // Freeze the column height so the thank-you card keeps both sides aligned
-        function lockFormHeight() {
+        // Show the thank-you card, match the left card's size (desktop), and center it on screen
+        function showThankYou() {
             const box = document.getElementById('contact-form');
-            if (box) box.style.minHeight = box.offsetHeight + 'px';
+            const infoCard = document.querySelector('.contact-info-card');
+            const isDesktop = window.matchMedia('(min-width: 769px)').matches;
+
+            contactForm.style.display = 'none';
+            thankYouCard.style.display = 'flex';
+
+            if (box) {
+                if (isDesktop && infoCard) {
+                    // Same size as the Direct Contact card
+                    const h = infoCard.offsetHeight + 'px';
+                    box.style.minHeight = h;
+                    box.style.height = h;
+                } else {
+                    // Phone: natural, smaller height
+                    box.style.minHeight = '';
+                    box.style.height = '';
+                }
+            }
+
+            // Auto-center after the layout has updated
+            requestAnimationFrame(() => {
+                thankYouCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
         }
 
         function clearFormError() {
@@ -887,9 +909,7 @@
                         thankYouTitle.textContent = 'Thank You!';
                         thankYouMessage.textContent = 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
                     }
-                    lockFormHeight();
-                    contactForm.style.display = 'none';
-                    thankYouCard.style.display = 'flex';
+                    showThankYou();
                 } catch (error) {
                     // The request was sent but the response couldn't be read. Details go to the console (F12).
                     console.error('Booking response could not be read:', error);
@@ -898,9 +918,7 @@
                     thankYouMessage.textContent = selectedDateStatus === 'pending'
                         ? 'This date has a pending request ahead of you—our team will reach out right away if it opens up.'
                         : 'Your date request is pending—our team will review your details and be in touch within 24 hours.';
-                    lockFormHeight();
-                    contactForm.style.display = 'none';
-                    thankYouCard.style.display = 'flex';
+                    showThankYou();
                 }
             });
         }
