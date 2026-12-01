@@ -1263,3 +1263,37 @@ body {
     aspect-ratio: auto;
     height: 46px;
 }
+
+
+/* ===== Thank-you card: smaller on phones ===== */
+@media (max-width: 768px) {
+    #thank-you-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    #thank-you-card .thank-you-bell {
+        margin-bottom: 0.9rem;
+    }
+
+    #thank-you-card .thank-you-bell svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    #thank-you-card .thank-you-badge {
+        font-size: 0.65rem;
+        padding: 0.22rem 0.65rem;
+        margin-bottom: 1rem;
+    }
+
+    #thank-you-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.7rem;
+    }
+
+    #thank-you-card p {
+        font-size: 0.88rem;
+        line-height: 1.55;
+        max-width: 300px;
+    }
+}
